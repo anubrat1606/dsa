@@ -1,0 +1,1068 @@
+SVKM'S NMIMS — DATA STRUCTURES & ALGORITHMS LAB
+TOPIC-WISE CASE-STUDY QUESTION BANK
+Reorganised study edition | B.Tech CSE-DS | Semester III | 2026–27
+
+===============================================================================
+QUICK CONTENTS
+===============================================================================
+
+PART I — TOPIC-WISE QUESTION BANK
+  TOPIC 1. ARRAYS: TRAVERSAL, INSERTION, DELETION, STATISTICS
+  TOPIC 2. SEARCHING: LINEAR SEARCH AND BINARY SEARCH
+  TOPIC 3. ITERATION AND RECURSION
+  TOPIC 4. STACKS: ARRAY IMPLEMENTATION AND APPLICATIONS
+  TOPIC 5. QUEUES: LINEAR, CIRCULAR AND PRIORITY
+  TOPIC 6. LINKED LISTS: SINGLY, DOUBLY, STACK, QUEUE, POLYNOMIALS
+  TOPIC 7. HASHING AND COLLISION HANDLING
+  TOPIC 8. BINARY TREES AND TREE TRAVERSALS
+  TOPIC 9. BINARY SEARCH TREES: INSERTION, SEARCH, DELETION
+  TOPIC 10. AVL TREES
+  TOPIC 11. HEAPS, HEAPIFY AND HEAP SORT
+  TOPIC 12. HUFFMAN TREES
+  TOPIC 13. GRAPH REPRESENTATION, BFS AND DFS
+  TOPIC 14. SHORTEST PATH: DIJKSTRA
+  TOPIC 15. MINIMUM SPANNING TREE: PRIM'S AND KRUSKAL'S
+  TOPIC 16. SORTING: SELECTION, INSERTION AND MERGE SORT
+
+PART II — ALGORITHM ANALYSIS / COMPLEXITY CASE QUESTIONS
+PART III — THREE MIXED EXAM-STYLE PRACTICE PAPERS
+PART IV — WHAT TO PRIORITISE
+
+===============================================================================
+HOW TO USE THIS FILE
+===============================================================================
+1. Study one topic at a time. Finish its questions before moving on.
+2. Within each topic, attempt BASIC, then STANDARD, then CHALLENGING questions.
+3. [LAB-PAPER PATTERN] marks material reflected in the supplied lab papers or
+   lab experiment list. [COURSE SYLLABUS] marks syllabus topics not necessarily
+   represented as full coding questions in the supplied papers.
+4. [EXTENSION] marks additional practice variations.
+5. Use the mixed papers only after revising the individual topics.
+
+===============================================================================
+PART I — TOPIC-WISE QUESTION BANK
+===============================================================================
+
+
+###############################################################################
+TOPIC 1: TOPIC 1. ARRAYS: TRAVERSAL, INSERTION, DELETION, STATISTICS
+###############################################################################
+
+Official source: DSA Lab Experiment 1; supplied papers include marks, consumption,
+employee IDs and array-processing scenarios.
+
+Q1.1 — Student Result Analysis [BASIC] [LAB-PAPER PATTERN]
+A school stores the marks obtained by N students in a class test. Write a C
+program using an array to analyse the result.
+1. Accept N and the marks of N students.
+2. Display all marks in the order entered.
+3. Calculate the total and average marks.
+4. Find and display the highest and lowest marks.
+5. Count how many students scored above 75.
+Sample input:
+N = 6
+Marks = 78 65 92 45 81 74
+Expected result checks: total = 435; average = 72.5; highest = 92;
+lowest = 45; students scoring above 75 = 3.
+
+Q1.2 — Electricity Consumption [STANDARD] [LAB-PAPER PATTERN]
+An electricity board records the monthly consumption of a household for N months.
+Write a C program to process the readings using an array.
+1. Read N and N monthly consumption values.
+2. Count the months in which consumption exceeded 200 units.
+3. Find the largest consumption using a recursive function.
+4. Display the month number in which the maximum occurred.
+5. Display the average consumption.
+Sample input:
+N = 6
+Units = 150 250 180 320 210 175
+Expected result checks: exceeded 200 = 3; maximum = 320 in month 4.
+
+Q1.3 — Hospital Waiting-Time Register [STANDARD] [EXTENSION]
+A hospital stores the waiting time (in minutes) of patients in the order they
+register. Write a C program to update the array.
+1. Read N waiting-time values.
+2. Insert a new patient's waiting time at a position entered by the user.
+3. Delete the waiting-time entry at another specified position.
+4. Display the array after insertion and after deletion.
+5. Reject invalid positions and insertion when the array is full.
+Sample data: Initial = 18 25 12 40 33; insert 20 at position 3;
+delete position 5 from the updated array.
+Expected result checks: after insertion = 18 25 20 12 40 33;
+after deletion = 18 25 20 12 33.
+
+Q1.4 — Employee Attendance Corrections [CHALLENGING] [EXTENSION]
+A company maintains daily attendance codes in an array. A correction may need
+to be inserted or an incorrect entry removed.
+1. Accept the maximum array capacity and the current number of records.
+2. Read the attendance codes.
+3. Provide a menu for insertion at a specified position, deletion at a position,
+   and display.
+4. Shift elements correctly and update the logical array size.
+5. Display a suitable message for full array, empty array, and invalid position.
+Sample data: capacity = 10; records = 1 1 0 1 0; insert 1 at position 2;
+delete position 4.
+
+OR-STYLE ALTERNATIVE:
+A store records the daily sales for N days. Write a C program to calculate total
+sales, average sales, the day with maximum sales, and the number of days with
+sales below a user-entered threshold.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 2: TOPIC 2. SEARCHING: LINEAR SEARCH AND BINARY SEARCH
+###############################################################################
+
+Official source: DSA Lab Experiment 2; supplied papers include book IDs,
+candidate IDs and student registration numbers.
+
+Q2.1 — Library Book Lookup [BASIC] [LAB-PAPER PATTERN]
+A library stores book IDs in an unsorted array because books are entered as they
+arrive. Write a C program to search for a requested book ID.
+1. Read N book IDs and a target ID.
+2. Implement linear search.
+3. Display the position if found; otherwise display "Record not found".
+4. Count and display the number of comparisons.
+Sample input: IDs = 105 203 150 410 305 220; target = 410.
+Expected result checks: found at position 4; 4 comparisons.
+
+Q2.2 — University Registration Search [BASIC] [LAB-PAPER PATTERN]
+A university maintains registration numbers in ascending order. Write a C
+program to search for a given registration number using Binary Search.
+1. Store the sorted IDs: 101 115 128 136 149 157 164 178.
+2. Accept the ID to be searched.
+3. Implement Binary Search using low, high and mid.
+4. Display the 1-based position or a not-found message.
+5. Display the number of comparisons.
+Sample target: 157. Expected result: found at position 6.
+
+Q2.3 — Duplicate Incident IDs [STANDARD] [EXTENSION]
+A cybersecurity monitoring system stores event IDs in an unsorted array.
+1. Accept N event IDs and a target event ID.
+2. Use linear search to find every occurrence, not just the first.
+3. Display all 1-based positions and the total occurrence count.
+4. If no occurrence exists, display an appropriate message.
+Sample data: 105 203 105 410 203 105; target = 105.
+Expected result: positions 1, 3, 6; count = 3.
+
+Q2.4 — Compare Search Strategies [CHALLENGING] [EXTENSION]
+An examination portal stores candidate IDs in ascending order.
+1. Read N sorted candidate IDs and a target.
+2. Search using both Linear Search and Binary Search.
+3. Display whether the target exists and the comparison count for each method.
+4. Repeat for a target near the beginning, near the end, and absent from the list.
+5. Explain in comments why Binary Search requires sorted input.
+Sample data: 101 115 128 136 149 157 164 178; target = 149.
+Expected result check: both methods find position 5; comparison counts may differ.
+
+OR-STYLE ALTERNATIVE:
+A warehouse stores parcel IDs in an unsorted list. Implement Linear Search to
+report every matching parcel ID and its position. State why Binary Search cannot
+be directly applied unless the list is sorted.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 3: TOPIC 3. ITERATION AND RECURSION
+###############################################################################
+
+Official source: DSA Lab Experiment 4; DSA syllabus Unit 2 lists iterative and
+recursive algorithms, Towers of Hanoi, Euclid's GCD and Fibonacci.
+
+Q3.1 — Recursive Sum and Even-Number Count [STANDARD] [LAB-PAPER PATTERN]
+A data-analytics team processes a list of integer sensor readings.
+1. Read N integers into an array.
+2. Write a recursive function to calculate the sum of all elements.
+3. Write another recursive function to count even elements.
+4. Display the sum and even count.
+Sample data: 12 7 8 15 20 3 6.
+Expected result checks: sum = 71; even count = 4.
+
+Q3.2 — Recursive Array Reversal [STANDARD] [LAB-PAPER PATTERN]
+A media application stores a sequence of frame numbers and needs to reverse
+their order for playback.
+1. Read N and N integers.
+2. Implement a recursive function reverse(array, left, right).
+3. Reverse the array in place without creating a second array.
+4. Display the original and reversed arrays.
+Sample data: 11 22 33 44 55.
+Expected result: 55 44 33 22 11.
+
+Q3.3 — Euclid's GCD [BASIC] [COURSE SYLLABUS]
+A scheduling system needs to find the greatest common divisor of two repeating
+cycle lengths.
+1. Accept two positive integers.
+2. Implement Euclid's algorithm iteratively.
+3. Implement the same algorithm recursively.
+4. Display both GCD results and confirm that they match.
+Sample input: 48 18.
+Expected result: GCD = 6.
+
+Q3.4 — Fibonacci Series [BASIC] [COURSE SYLLABUS]
+A researcher models a sequence in which each term is the sum of the previous
+two terms.
+1. Accept the number of terms N.
+2. Display the Fibonacci series using iteration.
+3. Write a recursive function to calculate the Nth Fibonacci term.
+4. Clearly state the indexing convention used (0th term = 0, 1st term = 1).
+Sample input: N = 7.
+Expected series: 0 1 1 2 3 5 8.
+
+Q3.5 — Tower of Hanoi [STANDARD] [COURSE SYLLABUS]
+A robotics laboratory has three rods and N disks of different sizes. Write a
+recursive C program to display the sequence of moves required to transfer all
+disks from source rod A to destination rod C using auxiliary rod B.
+1. Accept N.
+2. Implement the recursive Hanoi function.
+3. Display each disk movement.
+4. Display the total number of moves.
+Sample input: N = 3.
+Expected result check: total moves = 7.
+
+Q3.6 — Recursive Countdown [BASIC] [EXTENSION]
+A launch-control system displays a countdown before a test begins.
+1. Accept a positive integer N.
+2. Use recursion to display N down to 1.
+3. Use zero as the base case.
+4. Display "Test started!" when the countdown reaches zero.
+Sample input: N = 5.
+Expected sequence: 5 4 3 2 1, followed by Test started!
+
+OR-STYLE ALTERNATIVE:
+A number-processing application needs the sum of digits of a positive integer.
+Write iterative and recursive functions to calculate the digit sum and compare
+their logic using a sample input such as 5824 (expected sum = 19).
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 4: TOPIC 4. STACKS: ARRAY IMPLEMENTATION AND APPLICATIONS
+###############################################################################
+
+Official source: DSA Lab Experiments 5 and 7; supplied papers include book stacks,
+browser Back and undo operations.
+
+Q4.1 — Book Pile Management [BASIC] [LAB-PAPER PATTERN]
+A library places newly returned books on top of a pile. The most recently placed
+book is removed first. Implement a stack using an array of size 3.
+1. Implement PUSH to add a book ID.
+2. Implement POP to remove and display the top book ID.
+3. Implement DISPLAY from top to bottom.
+4. Handle stack overflow and underflow.
+5. Provide a menu that repeats until Exit is selected.
+Sample IDs: 101, 102, 103. Attempt one extra PUSH and one POP.
+
+Q4.2 — Browser Back Operation [BASIC] [LAB-PAPER PATTERN]
+A web browser stores visited page IDs in a stack. When the user selects Back,
+the most recent page is removed.
+1. Push each newly visited page ID onto the stack.
+2. On Back, check whether the stack is empty.
+3. If not empty, pop and display the previous page.
+4. If empty, display "No previous page available".
+5. Repeat until the user exits.
+Sample pages: 10, 20, 30; press Back three times and then once more.
+
+Q4.3 — Reverse a String [BASIC] [LAB-PAPER PATTERN]
+A text utility needs to reverse a word using a stack.
+1. Accept a string.
+2. Push each character onto a stack.
+3. Pop characters to construct the reversed string.
+4. Display the original and reversed strings.
+Sample input: DATA.
+Expected output: ATAD.
+
+Q4.4 — Balanced Parentheses [STANDARD] [LAB-PAPER PATTERN]
+A compiler checks whether brackets in a source-code expression are correctly
+matched. Write a C program using a stack.
+1. Accept an expression containing (), {}, and [].
+2. Push each opening bracket.
+3. For every closing bracket, check that the stack top contains the matching
+   opening bracket.
+4. At the end, report Balanced only if no mismatch occurred and the stack is empty.
+5. Handle an unexpected closing bracket and leftover opening brackets.
+Sample cases:
+{[a+b]*(c+d)} -> Balanced
+{[(a+b])} -> Not balanced
+
+Q4.5 — Postfix Expression Evaluation [STANDARD] [LAB-PAPER PATTERN]
+A calculator evaluates arithmetic expressions written in postfix notation.
+1. Accept a space-separated postfix expression containing single-digit operands
+   and operators +, -, * and /.
+2. Push operands onto a stack.
+3. When an operator is read, pop the required operands, perform the operation,
+   and push the result.
+4. Display the final result.
+5. Handle invalid expressions and division by zero.
+Sample input: 5 3 2 * +
+Expected result: 11.
+
+Q4.6 — Infix to Postfix Conversion [CHALLENGING] [LAB-PAPER PATTERN]
+A compiler converts arithmetic expressions into postfix form before evaluation.
+1. Accept an infix expression with single-character operands, +, -, *, /, ^ and
+   parentheses.
+2. Use a stack to store operators.
+3. Apply operator precedence and associativity.
+4. Display the postfix expression.
+5. Detect mismatched parentheses.
+Sample input: A+B*C
+Expected output: ABC*+.
+
+OR-STYLE ALTERNATIVE:
+A text editor stores recent actions. Implement an Undo system using a stack,
+where each action has an action ID. Support PUSH, UNDO, DISPLAY and EXIT.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 5: TOPIC 5. QUEUES: LINEAR, CIRCULAR AND PRIORITY
+###############################################################################
+
+Official source: DSA Lab Experiment 8; course syllabus lists linear, circular and
+priority queues. Supplied papers include service requests and queue operations.
+
+Q5.1 — Bank Customer Queue [BASIC] [LAB-PAPER PATTERN]
+A bank serves customers in First Come First Served order. Implement a linear
+queue using an array.
+1. Accept customer IDs and enqueue them at the rear.
+2. Dequeue and display the customer at the front.
+3. Display all waiting customers from front to rear.
+4. Handle queue overflow and underflow.
+5. Use a menu-driven program.
+Sample IDs: 101, 102, 103, 104.
+
+Q5.2 — Help-Desk Service Requests [STANDARD] [LAB-PAPER PATTERN]
+A help-desk stores service requests in the order they arrive.
+1. Implement ENQUEUE to add a request ID.
+2. Implement DEQUEUE to process the oldest request.
+3. Display the current queue contents.
+4. Handle full and empty queue conditions.
+5. Demonstrate that the first inserted request is processed first.
+Sample IDs: 201, 202, 203, 204, 205.
+
+Q5.3 — Circular Queue Packet Buffer [STANDARD] [LAB-PAPER PATTERN]
+A network gateway stores incoming packet IDs in a circular queue of capacity 5.
+1. Implement packet arrival (enqueue).
+2. Implement packet transmission (dequeue).
+3. Display all packets in FIFO order.
+4. Display the number of packets currently waiting.
+5. Detect full and empty conditions and reuse freed positions through modulo
+   arithmetic.
+Test sequence: Enqueue 11, 22, 33, 44; dequeue twice; enqueue 55, 66, 77.
+Expected result check: the queue should reuse freed positions and retain FIFO order.
+
+Q5.4 — Hospital Bed Allocation [STANDARD] [LAB-PAPER PATTERN]
+A hospital allocates available beds to patients in arrival order. Implement a
+queue using a linked list.
+1. Each node stores patient ID and required ward code.
+2. Add each new patient at the rear.
+3. Allocate a bed by removing the patient at the front.
+4. Display all waiting patients.
+5. Handle an empty waiting list.
+Sample patients: (501, 1), (502, 2), (503, 1).
+
+Q5.5 — Emergency Priority Queue [CHALLENGING] [COURSE SYLLABUS]
+A hospital triage desk assigns each patient a priority number; a smaller number
+means more urgent.
+1. Store patient ID and priority.
+2. Insert patients according to priority.
+3. Remove and display the highest-priority patient.
+4. Display the remaining patients in service order.
+5. If two patients have equal priority, preserve their arrival order.
+Sample data: (101, 3), (102, 1), (103, 2), (104, 1).
+Expected service order: 102, 104, 103, 101.
+
+Q5.6 — Compare Linear and Circular Queue [CHALLENGING] [EXTENSION]
+A ticket counter uses a fixed-size queue.
+1. Implement a linear queue and a circular queue, each of capacity 5.
+2. Enqueue five IDs and dequeue three.
+3. Attempt to insert three more IDs.
+4. Display whether each implementation can reuse freed positions.
+5. Explain the false-overflow limitation of a simple linear queue.
+Use the same operation sequence for both implementations.
+
+OR-STYLE ALTERNATIVE:
+A printer stores print-job IDs in a queue. Implement enqueue, dequeue and display
+using a circular queue and show that jobs are printed in FIFO order.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 6: TOPIC 6. LINKED LISTS: SINGLY, DOUBLY, STACK, QUEUE, POLYNOMIALS
+###############################################################################
+
+Official source: DSA Lab Experiment 8 mentions linked-list bed allocation;
+course syllabus lists singly and doubly linked lists, linked-list stack/queue,
+and polynomial addition.
+
+Q6.1 — Student Record List (Singly Linked List) [STANDARD] [LAB-PAPER PATTERN]
+A college stores student records in a singly linked list. Each node contains
+roll number, name and marks.
+1. Create a node for every student.
+2. Insert each new record at the end.
+3. Display all records.
+4. Count and display the total number of students.
+5. Search for a roll number and display its record if found.
+Sample records: (101, Asha, 82), (102, Ravi, 76), (103, Neha, 91).
+
+Q6.2 — Shopping Cart Deletion [STANDARD] [EXTENSION]
+An online store stores cart items in a singly linked list.
+1. Each node stores item ID, quantity and unit price.
+2. Insert a new item at the end.
+3. Delete an item using its item ID.
+4. Display each item's line total and the cart grand total.
+5. Handle deletion from an empty list and deletion of a missing item.
+Sample records: (11, 2, 150), (12, 1, 300), (13, 3, 50); delete item 12.
+
+Q6.3 — Doubly Linked Employee Directory [STANDARD] [COURSE SYLLABUS]
+A company maintains an employee directory where records must be traversed in
+both forward and reverse directions.
+1. Define a doubly linked-list node with employee ID, name, prev and next.
+2. Insert employee records at the end.
+3. Display the list from head to tail.
+4. Display the list from tail to head.
+5. Delete a record by employee ID and update both links correctly.
+Sample IDs: 101, 102, 103, 104.
+
+Q6.4 — Stack Using Linked List [STANDARD] [COURSE SYLLABUS]
+A transaction system stores the most recent transaction on top.
+1. Implement PUSH by inserting a node at the beginning.
+2. Implement POP by deleting the first node.
+3. Display the stack from top to bottom.
+4. Handle POP on an empty stack.
+5. Free dynamically allocated memory when nodes are removed.
+Sample transaction IDs: 701, 702, 703.
+
+Q6.5 — Queue Using Linked List [STANDARD] [COURSE SYLLABUS]
+A clinic stores patient tokens in a dynamically growing FIFO queue.
+1. Maintain front and rear pointers.
+2. Insert a patient at the rear.
+3. Remove a patient from the front.
+4. Display all waiting patients.
+5. Correctly update both pointers when the last node is removed.
+Sample patient IDs: 301, 302, 303.
+
+Q6.6 — Polynomial Addition [CHALLENGING] [COURSE SYLLABUS]
+A scientific application stores two polynomials using linked lists. Each node
+contains coefficient and exponent.
+1. Create a linked list for each polynomial in descending exponent order.
+2. Add the two polynomials by comparing exponents.
+3. Combine coefficients when exponents are equal.
+4. Copy terms with unmatched exponents into the result.
+5. Display the resulting polynomial and omit zero-coefficient terms.
+Sample:
+P1 = 5x^3 + 4x^2 + 2
+P2 = 3x^3 + 2x + 7
+Expected result: 8x^3 + 4x^2 + 2x + 9.
+
+OR-STYLE ALTERNATIVE:
+A train consists of coaches represented by nodes in a singly linked list. Each
+node stores coach number and type code (1 = AC, 2 = Sleeper). Implement
+INSERT_END and DISPLAY, and handle an empty list.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 7: TOPIC 7. HASHING AND COLLISION HANDLING
+###############################################################################
+
+Official source: DSA course syllabus Unit 5 lists hash functions, open addressing
+and chaining. Treat these as course-syllabus coding practice unless your faculty
+has separately included them in the lab-paper pattern.
+
+Q7.1 — Employee ID Hash Table: Linear Probing [STANDARD] [COURSE SYLLABUS]
+A company stores employee IDs in a hash table of size 10. Use h(key) = key % 10.
+1. Insert the IDs 23, 43, 13, 27, 37.
+2. Resolve collisions using linear probing.
+3. Display the final hash table with empty slots clearly marked.
+4. Search for a given employee ID using the same probing sequence.
+5. Report table-full if no slot is available.
+Expected placement check: 23 at 3; 43 at 4; 13 at 5; 27 at 7; 37 at 8.
+
+Q7.2 — Library Accession Numbers: Quadratic Probing [STANDARD] [COURSE SYLLABUS]
+A library hashes accession numbers into a table of size 11 using h(key) = key % 11.
+1. Insert the keys 22, 33, 44, 55, 66.
+2. Resolve collisions using quadratic probing:
+   index = (h(key) + i*i) % 11.
+3. Display the table.
+4. Search for key 55 and key 99.
+5. Explain how the probing sequence differs from linear probing.
+
+Q7.3 — Student Records with Chaining [STANDARD] [COURSE SYLLABUS]
+A university stores student IDs in a hash table of size 7 using h(key) = key % 7.
+1. Implement each table slot as the head of a linked list.
+2. Insert IDs 101, 108, 115, 202, 209.
+3. Display each chain.
+4. Search for a specified student ID.
+5. Delete a student ID while preserving the remaining chain.
+Expected collision check: 101, 108 and 115 all hash to bucket 3.
+
+Q7.4 — Compare Collision Strategies [CHALLENGING] [EXTENSION]
+A warehouse stores parcel IDs in a hash table.
+1. Insert the same set of keys using linear probing and separate chaining.
+2. Display both tables.
+3. Search for a key in each implementation.
+4. Count the number of probes or nodes examined.
+5. Compare memory usage and clustering in a short comment.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 8: TOPIC 8. BINARY TREES AND TREE TRAVERSALS
+###############################################################################
+
+Official source: DSA course syllabus Unit 6; DSA Lab Experiments 10–12 include
+binary-tree/BST construction and traversals.
+
+Q8.1 — Employee Hierarchy Traversals [BASIC] [LAB-PAPER PATTERN]
+A company represents its reporting hierarchy as a binary tree. The tree is:
+             50
+           /    \
+         30      70
+        /  \    /  \
+       20  40  60  80
+Write a C program to create the tree and:
+1. Display preorder traversal.
+2. Display inorder traversal.
+3. Display postorder traversal.
+4. Count the total number of nodes.
+Expected traversals:
+Preorder: 50 30 20 40 70 60 80
+Inorder: 20 30 40 50 60 70 80
+Postorder: 20 40 30 60 80 70 50.
+
+Q8.2 — Construct Tree from Traversals [CHALLENGING] [COURSE SYLLABUS]
+A database reconstructs a binary tree from its traversal records.
+1. Accept distinct node values in preorder and inorder sequences.
+2. Construct the binary tree.
+3. Display its postorder traversal.
+4. Validate that the traversal values are consistent and distinct.
+Sample:
+Preorder = A B D E C F
+Inorder  = D B E A C F
+Expected postorder: D E B F C A.
+
+Q8.3 — Leaf Nodes in an Organisation Tree [STANDARD] [LAB-PAPER PATTERN]
+A company's hierarchy is stored as a binary tree. Employees with no direct
+subordinates are represented by leaf nodes.
+1. Construct the tree from the given values using the insertion method specified
+   by the question (do not assume BST unless stated).
+2. Display all leaf-node values.
+3. Count and display the number of leaf nodes.
+4. Display the total number of nodes.
+Sample tree: root 10; children 5 and 15; node 5 has children 2 and 7.
+Expected leaf nodes: 2, 7, 15; leaf count = 3.
+
+Q8.4 — Level-Order Display [STANDARD] [EXTENSION]
+A campus network directory stores a binary tree of department codes.
+1. Construct the binary tree from the provided level-order input, using -1 to
+   represent a missing child.
+2. Perform level-order traversal using a queue.
+3. Display each level on a separate line.
+4. Count the height of the tree.
+Sample level-order data: 1 2 3 4 5 -1 6.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 9: TOPIC 9. BINARY SEARCH TREES: INSERTION, SEARCH, DELETION
+###############################################################################
+
+Official source: DSA Lab Experiments 10–12 and course syllabus Unit 6.
+
+Q9.1 — Student Registration BST [BASIC] [LAB-PAPER PATTERN]
+A university stores unique student registration IDs in a Binary Search Tree.
+Insert the following IDs in order:
+50, 30, 70, 20, 40, 60, 80.
+1. Create the BST using dynamic memory allocation.
+2. Display inorder, preorder and postorder traversals.
+3. Search for a registration ID entered by the user.
+4. Display whether the ID is present.
+Expected inorder: 20 30 40 50 60 70 80.
+
+Q9.2 — Withdrawn Student Deletion [STANDARD] [COURSE SYLLABUS]
+A university removes student IDs when students withdraw.
+1. Construct a BST from: 50, 30, 70, 20, 40, 60, 80.
+2. Accept an ID to delete.
+3. Implement deletion for a leaf node, a node with one child, and a node with
+   two children.
+4. Display inorder traversal before and after deletion.
+5. Display a message if the ID does not exist.
+Test deletion separately with 20, 30 and 50.
+
+Q9.3 — Count Leaf Nodes in BST [BASIC] [LAB-PAPER PATTERN]
+An organisation stores employee IDs in a BST.
+1. Insert 45, 25, 65, 15, 35, 55, 75.
+2. Write a recursive function to count leaf nodes.
+3. Display the leaf IDs and the leaf count.
+4. Display the total number of nodes.
+Expected leaf IDs: 15, 35, 55, 75; leaf count = 4.
+
+Q9.4 — Compare BST and Array Search [CHALLENGING] [COURSE SYLLABUS]
+An examination portal stores candidate IDs.
+1. Insert a set of IDs into a BST.
+2. Search for a target ID in the BST.
+3. Store the same IDs in an unsorted array and search linearly.
+4. Count comparisons in both methods.
+5. Explain how an unbalanced BST can degrade to linear-time search.
+Sample IDs: 40, 20, 60, 10, 30, 50, 70; target = 50.
+
+OR-STYLE ALTERNATIVE:
+Construct a BST from 50, 30, 70, 20, 40, 60, 80 and count the total nodes,
+leaf nodes, and height of the tree.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 10: TOPIC 10. AVL TREES
+###############################################################################
+
+Official source: DSA course syllabus Unit 6 lists AVL rotations and insertion.
+
+Q10.1 — Self-Balancing Student Index [STANDARD] [COURSE SYLLABUS]
+A university needs a balanced search tree for student IDs.
+1. Insert 30, 20, 10 into an AVL tree.
+2. Calculate the balance factor of each affected node.
+3. Detect the imbalance and perform the required rotation.
+4. Display the final tree using preorder traversal.
+5. Display the height and balance factor of the root.
+Expected case: LL rotation; final root = 20.
+
+Q10.2 — Four AVL Rotation Cases [CHALLENGING] [COURSE SYLLABUS]
+A database inserts employee IDs into an AVL tree.
+Write a C program that supports AVL insertion and demonstrate each case:
+1. LL case using 30, 20, 10.
+2. RR case using 10, 20, 30.
+3. LR case using 30, 10, 20.
+4. RL case using 10, 30, 20.
+5. Display preorder traversal after each test and verify balance factors.
+Requirement: implement height calculation, balance factor, right rotation,
+left rotation and recursive insertion.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 11: TOPIC 11. HEAPS, HEAPIFY AND HEAP SORT
+###############################################################################
+
+Official source: DSA course syllabus Unit 6 lists Heapify and Heap Sort.
+
+Q11.1 — Hospital Emergency Priority Heap [STANDARD] [COURSE SYLLABUS]
+A hospital maintains patient urgency scores in a max heap, where the largest
+score must be processed first.
+1. Read N urgency scores into an array.
+2. Build a max heap using heapify.
+3. Display the heap array.
+4. Delete the root (highest priority) and restore the heap.
+5. Display the updated heap.
+Sample data: 15 30 10 50 20 40.
+
+Q11.2 — Employee Salary Ranking [STANDARD] [COURSE SYLLABUS]
+An HR system needs to sort employee salaries in ascending order using Heap Sort.
+1. Read N salary values.
+2. Build a max heap.
+3. Repeatedly move the maximum element to the end and heapify the remaining part.
+4. Display the sorted salaries.
+5. State the time complexity of Heap Sort.
+Sample data: 45 12 36 8 29 17 50 21.
+Expected sorted order: 8 12 17 21 29 36 45 50.
+
+Q11.3 — Min Heap for Earliest Deadline [CHALLENGING] [EXTENSION]
+A task scheduler stores job deadlines as integer timestamps.
+1. Implement insertion into a min heap.
+2. Display the heap after each insertion.
+3. Delete and display the earliest deadline.
+4. Restore the min-heap property after deletion.
+5. Handle an empty heap.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 12: TOPIC 12. HUFFMAN TREES
+###############################################################################
+
+Official source: DSA course syllabus Unit 6 lists Huffman trees.
+
+Q12.1 — Data Compression Frequency Tree [STANDARD] [COURSE SYLLABUS]
+A communication system compresses symbols based on their occurrence frequency.
+1. Accept N symbols and their frequencies.
+2. Repeatedly select the two minimum-frequency nodes.
+3. Combine them into a new node whose frequency is their sum.
+4. Continue until one Huffman tree remains.
+5. Display the Huffman code for each symbol by using 0 for a left edge and
+   1 for a right edge.
+Sample frequencies: A:5, B:9, C:12, D:13, E:16, F:45.
+Note: More than one valid code assignment may exist when tie-breaking differs;
+the total weighted path length should be consistent.
+
+Q12.2 — Compare Fixed-Length and Huffman Coding [CHALLENGING] [EXTENSION]
+A messaging application wants to reduce the number of bits required to store
+symbols.
+1. Accept symbol frequencies.
+2. Calculate the fixed-length bits required for all symbols.
+3. Construct a Huffman tree and calculate each code length.
+4. Calculate the total weighted bits using Huffman coding.
+5. Display the savings compared with fixed-length encoding.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 13: TOPIC 13. GRAPH REPRESENTATION, BFS AND DFS
+###############################################################################
+
+Official source: DSA Lab Experiment 13 and DSA course syllabus Unit 7.
+Supplied papers include undirected graphs, adjacency matrices and BFS/DFS;
+one paper explicitly requires alphabetical neighbour order.
+
+Q13.1 — City Road Network Using Adjacency Matrix [BASIC] [LAB-PAPER PATTERN]
+A city has four locations A, B, C and D connected by undirected roads.
+The roads are A-B, A-D, B-D and C-D.
+1. Accept the number of vertices and edges.
+2. Create an adjacency matrix.
+3. Insert each undirected edge by updating both matrix positions.
+4. Display the adjacency matrix.
+5. Perform DFS from A, visiting adjacent unvisited vertices alphabetically.
+Expected DFS order under alphabetical neighbour selection: A B D C.
+
+Q13.2 — Computer Network BFS [STANDARD] [LAB-PAPER PATTERN]
+Six computer systems A, B, D, E and F are connected by undirected links:
+A-B, A-D, B-E, B-F, E-F. (Use five vertices A, B, D, E and F.)
+1. Represent the network using an adjacency matrix.
+2. Implement BFS using a queue, starting from A.
+3. Mark vertices visited when enqueued.
+4. Visit adjacent unvisited vertices in alphabetical order.
+5. Display the traversal order.
+Expected BFS order: A B D E F.
+
+Q13.3 — DFS on Department Connections [STANDARD] [LAB-PAPER PATTERN]
+A university models connections between departments as an undirected graph.
+1. Accept V and E.
+2. Accept each edge and build the adjacency matrix.
+3. Implement recursive DFS starting from vertex A.
+4. If a vertex has multiple unvisited neighbours, visit them alphabetically.
+5. Display the traversal.
+Use edges: A-B, A-D, B-D, D-C.
+Expected DFS order: A B D C.
+
+Q13.4 — Adjacency List Representation [STANDARD] [COURSE SYLLABUS]
+A social network stores friendship connections between users.
+1. Represent an undirected graph using an adjacency list.
+2. Insert each edge in both endpoint lists.
+3. Display the adjacency list.
+4. Search whether a direct connection exists between two given vertices.
+5. Compare the space usage with an adjacency matrix for a sparse graph.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 14: TOPIC 14. SHORTEST PATH: DIJKSTRA
+###############################################################################
+
+Official source: DSA course syllabus Unit 7 lists Dijkstra's shortest-path algorithm.
+
+Q14.1 — Campus Navigation [STANDARD] [COURSE SYLLABUS]
+A campus navigation system stores walking distances between buildings as
+non-negative weighted edges.
+Use vertices A, B, C, D, E and edges:
+A-B=4, A-C=2, C-B=1, B-D=5, C-D=8, C-E=10, D-E=2.
+1. Represent the weighted graph using an adjacency matrix.
+2. Implement Dijkstra's algorithm starting from A.
+3. Display the shortest distance from A to every other vertex.
+4. Display the shortest path to a destination entered by the user.
+5. Reject or clearly state that Dijkstra's algorithm is not suitable for negative
+   edge weights.
+Expected distance checks: A=0, C=2, B=3, D=8, E=10.
+
+Q14.2 — Delivery Route Cost [CHALLENGING] [COURSE SYLLABUS]
+A delivery company wants the minimum travel cost from warehouse A to all
+delivery zones.
+1. Accept V, E and weighted undirected edges.
+2. Build the graph.
+3. Run Dijkstra from a source vertex entered by the user.
+4. Display shortest distances and predecessor/path information.
+5. Display "unreachable" for vertices with no path from the source.
+Test with a graph containing at least one disconnected vertex.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 15: TOPIC 15. MINIMUM SPANNING TREE: PRIM'S AND KRUSKAL'S
+###############################################################################
+
+Official source: DSA course syllabus Unit 7 lists Prim's and Kruskal's algorithms.
+
+Q15.1 — Connect Campus Buildings Using Prim's Algorithm [STANDARD] [COURSE SYLLABUS]
+A university wants to connect all campus buildings using the minimum total
+length of cable.
+Weighted undirected edges:
+A-B=2, A-C=3, B-C=1, B-D=4, C-D=5, C-E=6, D-E=2.
+1. Represent the graph using a weighted adjacency matrix.
+2. Implement Prim's algorithm starting from A.
+3. Display each selected edge.
+4. Display the total weight of the minimum spanning tree.
+5. Detect if the graph is disconnected.
+Expected MST total weight: 9.
+
+Q15.2 — Connect Offices Using Kruskal's Algorithm [STANDARD] [COURSE SYLLABUS]
+A company needs to connect all branch offices at minimum installation cost.
+Use weighted edges:
+A-B=4, A-C=3, B-C=1, B-D=2, C-D=4, C-E=5, D-E=2.
+1. Store all edges with their weights.
+2. Sort edges in non-decreasing order.
+3. Implement Kruskal's algorithm using Disjoint Set Union (Union-Find).
+4. Reject an edge if it creates a cycle.
+5. Display the selected MST edges and total cost.
+Expected MST total weight: 8.
+
+Q15.3 — Compare Prim and Kruskal [CHALLENGING] [EXTENSION]
+A power utility wants to connect a set of substations at minimum cable cost.
+1. Read a weighted undirected graph.
+2. Find its MST using Prim's algorithm.
+3. Find its MST using Kruskal's algorithm.
+4. Display both selected edge sets and total weights.
+5. Explain why both algorithms should return the same minimum total weight
+   for a connected graph, even if the selected edges differ.
+
+-----------------------------------------------------------------------------
+
+
+###############################################################################
+TOPIC 16: TOPIC 16. SORTING: SELECTION, INSERTION AND MERGE SORT
+###############################################################################
+
+Official source: DSA Lab Experiments 14–15 and DSA course syllabus Unit 8.
+Supplied papers include Selection Sort on employee IDs and student marks.
+
+Q16.1 — Employee ID Sorting by Selection Sort [BASIC] [LAB-PAPER PATTERN]
+A company stores employee IDs in an unsorted array. Write a C program to sort
+them in ascending order using Selection Sort.
+1. Store the IDs: 105, 102, 109, 101, 108, 103, 107, 104.
+2. Display the original array.
+3. Implement Selection Sort by selecting the minimum element in each pass.
+4. Display the array after every pass.
+5. Display the final sorted array.
+Expected sorted order: 101 102 103 104 105 107 108 109.
+
+Q16.2 — Student Marks by Insertion Sort [BASIC] [LAB-PAPER PATTERN]
+A teacher wants to arrange student marks in ascending order using Insertion Sort.
+1. Read N marks.
+2. Implement Insertion Sort by inserting each element into the sorted portion.
+3. Display the array after each pass.
+4. Display the final sorted marks.
+Sample data: 45, 12, 36, 8, 29, 17, 50, 21.
+Expected sorted order: 8 12 17 21 29 36 45 50.
+
+Q16.3 — Large Dataset Using Merge Sort [STANDARD] [COURSE SYLLABUS]
+An e-commerce company stores thousands of product prices and wants a sorting
+method based on divide and conquer.
+1. Read N product prices.
+2. Implement merge sort using merge() and mergeSort() functions.
+3. Divide the array into halves recursively.
+4. Merge the sorted halves.
+5. Display the sorted array.
+Sample data: 38, 27, 43, 3, 9, 82, 10.
+Expected sorted order: 3 9 10 27 38 43 82.
+
+Q16.4 — Compare Sorting Algorithms [CHALLENGING] [COURSE SYLLABUS]
+An analytics team must choose a sorting method for different dataset sizes.
+1. Read one array.
+2. Sort copies using Selection Sort, Insertion Sort and Merge Sort.
+3. Count comparisons and data movements for each algorithm.
+4. Display the sorted result from each method.
+5. Compare their best, average and worst-case time complexities.
+6. Explain why Insertion Sort can work well on small or nearly sorted data,
+   while Merge Sort scales better for large datasets.
+
+OR-STYLE ALTERNATIVE:
+A teacher stores marks in an array and wants to sort them using Selection Sort.
+Display the array after every pass and print the highest three marks after sorting.
+
+===============================================================================
+
+
+===============================================================================
+PART II–IV — COMPLEXITY, MIXED PAPERS AND PRIORITY GUIDE
+===============================================================================
+
+PART II — ALGORITHM ANALYSIS / COMPLEXITY CASE QUESTIONS
+===============================================================================
+These are short programming-analysis or explanation prompts that may accompany
+a coding question. They are based on the official syllabus emphasis on performance
+analysis, time/space complexity and asymptotic notation.
+
+C1. A student searches an unsorted array of 1,000 IDs using Linear Search.
+State the best, average and worst-case comparisons. Explain why Binary Search
+cannot be used directly on the unsorted array.
+
+C2. A program inserts an element at the beginning of an array of N elements.
+How many existing elements may need to be shifted? State the time complexity.
+
+C3. Compare iterative and recursive Fibonacci implementations. Explain why the
+simple recursive version repeats work and why iteration uses less call-stack space.
+
+C4. A stack performs PUSH and POP at the top of an array. State the time
+complexity of each operation and explain overflow/underflow.
+
+C5. Compare a linear queue and circular queue. Explain the false-overflow
+condition in a simple linear queue and how modulo arithmetic fixes it.
+
+C6. Compare a singly linked list and an array for insertion at the beginning,
+random access, and memory overhead.
+
+C7. A hash table has many collisions. Explain how load factor affects performance
+and compare linear probing with chaining.
+
+C8. A BST receives already sorted values. Explain why its height may become N-1
+and how AVL balancing improves the height.
+
+C9. Compare BFS and DFS in terms of data structure used, traversal behaviour,
+and common applications.
+
+C10. Compare Selection Sort, Insertion Sort and Merge Sort by time complexity,
+space complexity, stability and suitability for small/large datasets.
+
+===============================================================================
+PART III — EXAM-STYLE MIXED PRACTICE PAPERS
+===============================================================================
+
+MODEL PAPER A — 50 MARKS | 2 HOURS
+Attempt all four questions. Q1 is compulsory. Internal choices are provided.
+
+Q1. [20 marks] Arrays + Recursion [STANDARD]
+A water authority records the daily water usage of N households. Write a C
+program to:
+1. Read N and the usage values into an array.
+2. Count the households using more than 500 litres.
+3. Calculate the total and average usage.
+4. Find the maximum usage using recursion.
+5. Display the position of the household with maximum usage.
+Sample: N=6; values=420 550 610 480 700 390.
+OR
+A school stores marks of N students. Find minimum and maximum marks, calculate
+the average, and insert a new mark at a specified position.
+
+Q2. [10 marks] Stack [STANDARD]
+A browser stores visited page numbers. Implement PUSH, BACK/POP and DISPLAY
+using a stack. Handle empty stack and repeated Back operations.
+OR
+Evaluate the postfix expression 8 2 / 3 4 * + using a stack. Validate the
+expression and display the final result.
+
+Q3. [10 marks] BST [STANDARD]
+Insert 50, 30, 70, 20, 40, 60, 80 into a BST. Display preorder traversal and
+count the leaf nodes.
+OR
+Construct a binary tree from given preorder and inorder sequences and display
+postorder traversal.
+
+Q4. [10 marks] Searching / Sorting [BASIC]
+An examination portal stores sorted candidate IDs:
+101, 115, 128, 136, 149, 157, 164, 178.
+Implement Binary Search for a user-entered candidate ID and display its position.
+OR
+Sort 45, 12, 36, 8, 29, 17, 50, 21 using Selection Sort and display every pass.
+
+MODEL PAPER B — 50 MARKS | 2 HOURS
+Attempt all four questions. Q1 is compulsory. Internal choices are provided.
+
+Q1. [20 marks] Arrays + Recursion [STANDARD]
+An electricity board stores monthly consumption for N months.
+1. Read the values into an array.
+2. Count months exceeding 200 units.
+3. Find the largest value using recursion.
+4. Display the month of maximum consumption and the average.
+Sample: N=6; 150 250 180 320 210 175.
+OR
+A transport office stores daily passenger counts. Reverse the array recursively,
+count values above a threshold and display the total.
+
+Q2. [10 marks] Queue [STANDARD]
+A help desk stores service requests in FIFO order. Implement a queue using an
+array with ENQUEUE, DEQUEUE and DISPLAY. Handle overflow and underflow.
+OR
+Implement a circular queue of capacity 5 for incoming packet IDs. Demonstrate
+that freed positions can be reused.
+
+Q3. [10 marks] Graph Traversal [STANDARD]
+A road network has vertices A, B, C, D and undirected edges A-B, A-D, B-D, D-C.
+Represent it using an adjacency matrix and perform DFS from A, visiting
+neighbours alphabetically.
+OR
+Use the same graph and perform BFS from A using a queue.
+
+Q4. [10 marks] Sorting [BASIC]
+Sort employee IDs 105, 102, 109, 101, 108, 103, 107, 104 using Selection Sort.
+Display the original array and the final sorted array.
+OR
+Sort 45, 12, 36, 8, 29, 17, 50, 21 using Insertion Sort and display each pass.
+
+MODEL PAPER C — ADVANCED SYLLABUS MIX | 50 MARKS
+Q1. [10 marks] Hashing
+Insert 23, 43, 13, 27, 37 into a hash table of size 10 using h(key)=key%10
+and linear probing. Display the final table and search for 37.
+OR
+Insert 101, 108, 115, 202 into a size-7 hash table using separate chaining.
+
+Q2. [10 marks] Linked List
+Represent two polynomials using linked lists and add them. Combine like powers
+and display the resulting polynomial.
+OR
+Create a doubly linked employee list and display it in forward and reverse order.
+
+Q3. [10 marks] AVL / Heap
+Insert 30, 20, 10 into an AVL tree. Identify the rotation and display preorder.
+OR
+Build a max heap from 15, 30, 10, 50, 20, 40 and delete the root.
+
+Q4. [10 marks] Weighted Graph
+Use Dijkstra's algorithm to find shortest paths from A in a weighted graph.
+OR
+Find the minimum spanning tree using Prim's or Kruskal's algorithm.
+
+Q5. [10 marks] Sorting Analysis
+Implement Merge Sort and count comparisons. Compare its complexity with
+Selection Sort and Insertion Sort.
+
+===============================================================================
+PART IV — WHAT TO PRIORITISE
+===============================================================================
+Highest priority from the supplied lab papers and official lab experiment list:
+1. Arrays: traversal, insertion, deletion, min/max, sum/average.
+2. Linear Search and Binary Search.
+3. Recursion: array sum, recursive search/reversal, GCD/Fibonacci/Hanoi.
+4. Stack: PUSH/POP, overflow/underflow, browser Back/undo, string reversal,
+   balanced parentheses, postfix evaluation, infix-to-postfix.
+5. Queue: linear queue, circular queue, FIFO application, overflow/underflow.
+6. Singly linked list and doubly linked list operations.
+7. Binary tree traversals and BST insertion/search/deletion/leaf count.
+8. Graph representation, BFS and DFS; follow alphabetical order if specified.
+9. Selection Sort, Insertion Sort and Merge Sort.
+
+Additional topics explicitly present in the broader DSA course syllabus:
+10. Priority queue; linked-list stack and queue; polynomial addition.
+11. Hashing: hash functions, open addressing and chaining.
+12. AVL rotations and insertion; heapify, heap sort and Huffman trees.
+13. Dijkstra shortest path; Prim's and Kruskal's MST algorithms.
+14. Complexity analysis and asymptotic notation.
+
+Important distinction:
+The broader course syllabus includes more topics than the supplied lab papers
+directly test. The questions labelled [COURSE SYLLABUS] are valid practice for
+the official subject syllabus, but should not be mistaken for questions already
+seen in the uploaded lab exam papers.
+
+END OF QUESTION BANK
