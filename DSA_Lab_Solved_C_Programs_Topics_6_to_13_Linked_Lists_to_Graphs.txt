@@ -1,4 +1,8 @@
-DATA STRUCTURES & ALGORITHMS LAB\nSOLVED C PROGRAMS — TOPIC 6 THROUGH TOPIC 13\nLinked Lists to Graphs | NMIMS CSE-DS\n\nCoverage in this continuation:
+DATA STRUCTURES & ALGORITHMS LAB
+SOLVED C PROGRAMS — TOPIC 6 THROUGH TOPIC 13
+Linked Lists to Graphs | NMIMS CSE-DS
+
+Coverage in this continuation:
 Topic 6 Linked Lists (singly, doubly, linked queue, polynomial addition)
 Topic 7 Hashing (linear probing, separate chaining)
 Topic 8 Binary Trees (traversals and node/leaf counts)
@@ -10,7 +14,14 @@ Topic 13 Graphs (adjacency matrix, BFS, DFS)
 
 Every program is standalone: compile and run one program at a time. Sample inputs are shown separately from source code.
 The question bank labels hashing, AVL, heaps and Huffman primarily as course-syllabus practice; graphs and tree/BST tasks are included in lab-pattern coverage. This pack is a study aid, not a claim that every variation will appear in the exam.
-\n\n==============================================================================\n\nTOPIC 6 — LINKED LISTS\n==============================================================================\n\nPROGRAM 1: SINGLY LINKED LIST — INSERT, DISPLAY, SEARCH, DELETE
+
+
+==============================================================================
+
+TOPIC 6 — LINKED LISTS
+==============================================================================
+
+PROGRAM 1: SINGLY LINKED LIST — INSERT, DISPLAY, SEARCH, DELETE
 Problem: Store student roll numbers in a singly linked list. Support insertion at end, display, search and deletion by value.
 Sample input:
 5
@@ -213,7 +224,14 @@ int main(void) {
     return 0;
 }
 Dry run: Equal exponents are combined (5+3)x^3; unmatched terms are copied. Constant terms combine to 2+7=9.
-\n\n==============================================================================\n\nTOPIC 7 — HASHING\n==============================================================================\n\nPROGRAM 5: HASH TABLE USING LINEAR PROBING
+
+
+==============================================================================
+
+TOPIC 7 — HASHING
+==============================================================================
+
+PROGRAM 5: HASH TABLE USING LINEAR PROBING
 Problem: Insert keys into a table of size 10 using h(key)=key%10. Search a key.
 Sample input:
 5
@@ -306,7 +324,14 @@ int main(void) {
     return 0;
 }
 Dry run: 101%7, 108%7 and 115%7 all equal 3, so they form one chain. 202 and 209 both map to bucket 6.
-\n\n==============================================================================\n\nTOPIC 8 — BINARY TREES\n==============================================================================\n\nPROGRAM 7: BINARY TREE — PREORDER, INORDER, POSTORDER, NODE/LEAF COUNT
+
+
+==============================================================================
+
+TOPIC 8 — BINARY TREES
+==============================================================================
+
+PROGRAM 7: BINARY TREE — PREORDER, INORDER, POSTORDER, NODE/LEAF COUNT
 Problem: Build the example tree and display its traversals and counts.
 Tree:
         50
@@ -349,7 +374,14 @@ int main(void) {
     return 0;
 }
 Dry run: Preorder is Root-Left-Right; inorder is Left-Root-Right; postorder is Left-Right-Root. Leaves have no children: 20, 40, 60, 80.
-\n\n==============================================================================\n\nTOPIC 9 — BINARY SEARCH TREES\n==============================================================================\n\nPROGRAM 8: BST — INSERT, SEARCH, DELETE (ALL THREE CASES)
+
+
+==============================================================================
+
+TOPIC 9 — BINARY SEARCH TREES
+==============================================================================
+
+PROGRAM 8: BST — INSERT, SEARCH, DELETE (ALL THREE CASES)
 Problem: Insert keys into a BST, search a key and delete a key. Deletion handles leaf, one-child and two-child nodes.
 Sample input:
 7
@@ -397,7 +429,14 @@ int main(void){
     return 0;
 }
 Dry run: Deleting 50 (two children) replaces it with its inorder successor, 60, then removes the original 60 node from the right subtree.
-\n\n==============================================================================\n\nTOPIC 10 — AVL TREES\n==============================================================================\n\nPROGRAM 9: AVL TREE INSERTION WITH LL, RR, LR, RL ROTATIONS
+
+
+==============================================================================
+
+TOPIC 10 — AVL TREES
+==============================================================================
+
+PROGRAM 9: AVL TREE INSERTION WITH LL, RR, LR, RL ROTATIONS
 Problem: Insert keys into an AVL tree and display preorder traversal. This program handles all four rotation cases.
 Sample input:
 3
@@ -442,7 +481,14 @@ int main(void){
     printf("Preorder: ");preorder(r);printf("\n");return 0;
 }
 Dry run: 30,20,10 creates an LL imbalance at 30. A right rotation makes 20 the root, with 10 left and 30 right. Test RR with 10,20,30; LR with 30,10,20; RL with 10,30,20.
-\n\n==============================================================================\n\nTOPIC 11 — HEAPS\n==============================================================================\n\nPROGRAM 10: HEAP SORT USING MAX HEAP
+
+
+==============================================================================
+
+TOPIC 11 — HEAPS
+==============================================================================
+
+PROGRAM 10: HEAP SORT USING MAX HEAP
 Problem: Sort N integers in ascending order using heap sort.
 Sample input:
 8
@@ -472,7 +518,14 @@ int main(void){
     printf("\n");return 0;
 }
 Dry run: Build a max heap so the largest item is at index 0. Swap it with the last unsorted item, reduce heap size, and heapify again.
-\n\n==============================================================================\n\nTOPIC 12 — HUFFMAN TREES\n==============================================================================\n\nPROGRAM 11: HUFFMAN CODING
+
+
+==============================================================================
+
+TOPIC 12 — HUFFMAN TREES
+==============================================================================
+
+PROGRAM 11: HUFFMAN CODING
 Problem: Build a Huffman tree from symbol frequencies and print each symbol's binary code.
 Sample input:
 6
@@ -503,7 +556,7 @@ Node*make(char c,int f,Node*l,Node*r){
 void printCodes(Node *root,char code[],int depth){
     int i;
     if(!root->left&&!root->right){
-        code[depth]='\\0';printf("%c: %s\\n",root->ch,code);return;
+        code[depth]='\0';printf("%c: %s\n",root->ch,code);return;
     }
     if(root->left){code[depth]='0';printCodes(root->left,code,depth+1);}
     if(root->right){code[depth]='1';printCodes(root->right,code,depth+1);}
@@ -531,7 +584,14 @@ int main(void){
     { char code[MAX]; printCodes(a[0],code,0); }
     return 0;
 }
-Dry run: Repeatedly combine the two smallest frequencies into a parent whose frequency is their sum. Continue until one root remains. Each left edge is 0 and each right edge is 1.\n\n==============================================================================\n\nTOPIC 13 — GRAPHS: REPRESENTATION, BFS AND DFS\n==============================================================================\n\nPROGRAM 12: UNDIRECTED GRAPH — ADJACENCY MATRIX, BFS AND DFS
+Dry run: Repeatedly combine the two smallest frequencies into a parent whose frequency is their sum. Continue until one root remains. Each left edge is 0 and each right edge is 1.
+
+==============================================================================
+
+TOPIC 13 — GRAPHS: REPRESENTATION, BFS AND DFS
+==============================================================================
+
+PROGRAM 12: UNDIRECTED GRAPH — ADJACENCY MATRIX, BFS AND DFS
 Problem: Read V and E, build an undirected graph with vertices labelled A onward, display the adjacency matrix, then perform BFS and recursive DFS from A. Neighbours are visited in alphabetical order.
 Sample input:
 4 4
@@ -585,4 +645,7 @@ int main(void){
     return 0;
 }
 Dry run: BFS uses a queue and visits A's neighbours B and D before exploring their neighbours, giving A-B-D-C. DFS follows the first unvisited neighbour recursively; alphabetical scan gives A-B-D-C.
-\n\n==============================================================================\n\n
+
+
+==============================================================================
+
