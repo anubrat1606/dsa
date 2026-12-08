@@ -1,17 +1,16 @@
 # DSA Lab Question Bank
 
-Case-study style C programming practice questions for the Data Structures & Algorithms Lab (B.Tech CSE-DS, Semester III, 2026–27).
+Solved C programs for the Data Structures & Algorithms Lab (B.Tech CSE-DS, Semester III, 2026–27).
 
 ## Files
 
 | File | Description |
 |------|-------------|
-| `DSA_Lab_Topic_Wise_Question_Bank.pdf` | Topic-wise question bank (PDF) |
-| `DSA_Lab_Topic_Wise_Question_Bank.txt` | Topic-wise question bank (plain text, with contents and study guide) |
-| `DSA_Lab_Expanded_Case_Study_Question_Bank.txt` | Expanded case-study question bank (plain text) |
+| `DSA_Lab_Solved_C_Programs_Core_Topics.pdf` / `.txt` | 21 solved programs for the core topics: Arrays, Searching, Recursion, Stacks, Queues. Each has the problem, sample input/output, full C code and a short dry run. |
+| `DSA_Additional_Exam_Practice_All_16_Topics.pdf` / `.txt` | One extra exam-style practice program for each of the 16 topics, from arrays through merge sort. |
 
 ## Topics covered
 
-Arrays · Linear & Binary Search · Recursion · Stacks · Queues (linear, circular, priority) · Linked Lists · Hashing · Binary Trees · BST · AVL Trees · Heaps · Huffman Trees · Graphs (BFS/DFS) · Dijkstra · Prim & Kruskal MST · Sorting (Selection, Insertion, Merge)
+Arrays · Linear & Binary Search · Recursion · Stacks · Queues (linear, circular, priority, deque) · Linked Lists · Hashing · Binary Trees · BST · AVL Trees · Heaps · Huffman Trees · Graphs (BFS/DFS) · Dijkstra · Kruskal MST · Merge Sort
 
-Also includes complexity-analysis questions, three mixed model papers, and a priority guide.
+Compile one program at a time, for example: `gcc program.c -o program`

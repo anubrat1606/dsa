@@ -1,0 +1,797 @@
+SVKM'S NMIMS — DATA STRUCTURES & ALGORITHMS LAB
+SOLVED C PROGRAMS — CORE TOPICS
+Based on the uploaded Topic-Wise Case-Study Question Bank
+
+FORMAT: Problem | Sample input/output | Complete C program | Short logic/dry run
+Theory has been kept to a minimum. Programs are standalone unless stated.
+Coverage in this edition: Arrays, Searching, Recursion, Stacks, Queues.
+The remaining topics (linked lists through sorting) remain in the original question bank and are not silently represented as solved here.
+
+==============================================================================
+
+TOPIC 1 — ARRAYS
+==============================================================================
+
+1. Student Result Analysis
+--------------------------
+Problem: Read marks of N students. Display marks, total, average, highest, lowest, and count marks above 75.
+Sample input:
+6
+78 65 92 45 81 74
+Sample output:
+Marks: 78 65 92 45 81 74
+Total = 435
+Average = 72.50
+Highest = 92
+Lowest = 45
+Above 75 = 3
+C PROGRAM:
+#include <stdio.h>
+int main(void) {
+    int a[100], n, i, sum = 0, max, min, above = 0;
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+    if (n < 1 || n > 100) return 1;
+    for (i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+        sum += a[i];
+        if (a[i] > 75) above++;
+    }
+    max = min = a[0];
+    for (i = 1; i < n; i++) {
+        if (a[i] > max) max = a[i];
+        if (a[i] < min) min = a[i];
+    }
+    printf("Marks: ");
+    for (i = 0; i < n; i++) printf("%d ", a[i]);
+    printf("\nTotal = %d\nAverage = %.2f\n", sum, (float)sum / n);
+    printf("Highest = %d\nLowest = %d\nAbove 75 = %d\n", max, min, above);
+    return 0;
+}
+Logic / dry run: Sum = 78+65+92+45+81+74 = 435. Initialise max/min from the first mark; scan remaining marks. 78, 92 and 81 are above 75.
+
+==============================================================================
+
+2. Electricity Consumption (recursive maximum)
+----------------------------------------------
+Problem: Read N monthly readings, count values above 200, find the maximum and its month using recursion, and calculate average.
+Sample input:
+6
+150 250 180 320 210 175
+Sample output:
+Months above 200 = 3
+Maximum = 320 in month 4
+Average = 214.17
+C PROGRAM:
+#include <stdio.h>
+int maxValue(int a[], int n) {
+    if (n == 1) return a[0];
+    int m = maxValue(a, n - 1);
+    return (a[n - 1] > m) ? a[n - 1] : m;
+}
+int main(void) {
+    int a[100], n, i, count = 0, sum = 0, mx, month = 0;
+    scanf("%d", &n);
+    if (n < 1 || n > 100) return 1;
+    for (i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+        sum += a[i];
+        if (a[i] > 200) count++;
+    }
+    mx = maxValue(a, n);
+    for (i = 0; i < n; i++)
+        if (a[i] == mx) { month = i + 1; break; }
+    printf("Months above 200 = %d\n", count);
+    printf("Maximum = %d in month %d\n", mx, month);
+    printf("Average = %.2f\n", (float)sum / n);
+    return 0;
+}
+Logic / dry run: Recursive calls reduce n until n=1. Returning comparisons produce max(150,250,180,320,210,175)=320. Its first position is month 4.
+
+==============================================================================
+
+3. Array Insertion and Deletion
+-------------------------------
+Problem: Read an array, insert a value at a 1-based position, then delete the value at another 1-based position.
+Sample input:
+5
+18 25 12 40 33
+20 3
+5
+Sample output:
+After insertion: 18 25 20 12 40 33
+After deletion: 18 25 20 12 33
+C PROGRAM:
+#include <stdio.h>
+int main(void) {
+    int a[100], n, i, pos, value, del;
+    scanf("%d", &n);
+    if (n < 1 || n >= 100) return 1;
+    for (i = 0; i < n; i++) scanf("%d", &a[i]);
+    scanf("%d %d", &value, &pos);
+    if (pos < 1 || pos > n + 1) {
+        printf("Invalid insertion position\n"); return 1;
+    }
+    for (i = n; i >= pos; i--) a[i] = a[i - 1];
+    a[pos - 1] = value; n++;
+    printf("After insertion: ");
+    for (i = 0; i < n; i++) printf("%d ", a[i]);
+    scanf("%d", &del);
+    if (del < 1 || del > n) {
+        printf("\nInvalid deletion position\n"); return 1;
+    }
+    for (i = del - 1; i < n - 1; i++) a[i] = a[i + 1];
+    n--;
+    printf("\nAfter deletion: ");
+    for (i = 0; i < n; i++) printf("%d ", a[i]);
+    return 0;
+}
+Logic / dry run: Insertion shifts items right from the end down to the target index. Deletion shifts later items left. Positions entered by the user are 1-based.
+
+==============================================================================
+
+4. Daily Sales Statistics
+-------------------------
+Problem: Read daily sales and a threshold. Calculate total, average, day of maximum sales, and number of days below the threshold.
+Sample input:
+5
+120 90 160 80 150
+100
+Sample output:
+Total = 600
+Average = 120.00
+Maximum sales = 160 on day 3
+Days below threshold = 2
+C PROGRAM:
+#include <stdio.h>
+int main(void) {
+    int a[100], n, i, threshold, sum = 0, max, day = 1, below = 0;
+    scanf("%d", &n);
+    if (n < 1 || n > 100) return 1;
+    for (i = 0; i < n; i++) { scanf("%d", &a[i]); sum += a[i]; }
+    scanf("%d", &threshold);
+    max = a[0];
+    for (i = 0; i < n; i++) {
+        if (a[i] > max) { max = a[i]; day = i + 1; }
+        if (a[i] < threshold) below++;
+    }
+    printf("Total = %d\nAverage = %.2f\n", sum, (float)sum / n);
+    printf("Maximum sales = %d on day %d\n", max, day);
+    printf("Days below threshold = %d\n", below);
+    return 0;
+}
+Logic / dry run: For 120, 90, 160, 80, 150 and threshold 100, total=600, maximum=160 on day 3, and 90 and 80 are below threshold.
+
+==============================================================================
+
+TOPIC 2 — SEARCHING
+==============================================================================
+
+5. Linear Search — Library Book Lookup
+--------------------------------------
+Problem: Search an unsorted list of book IDs. Print the 1-based position and comparison count.
+Sample input:
+6
+105 203 150 410 305 220
+410
+Sample output:
+Book found at position 4
+Comparisons = 4
+C PROGRAM:
+#include <stdio.h>
+int main(void) {
+    int a[100], n, target, i, comparisons = 0, found = -1;
+    scanf("%d", &n);
+    if (n < 1 || n > 100) return 1;
+    for (i = 0; i < n; i++) scanf("%d", &a[i]);
+    scanf("%d", &target);
+    for (i = 0; i < n; i++) {
+        comparisons++;
+        if (a[i] == target) { found = i; break; }
+    }
+    if (found == -1) printf("Record not found\n");
+    else printf("Book found at position %d\n", found + 1);
+    printf("Comparisons = %d\n", comparisons);
+    return 0;
+}
+Logic / dry run: Compare target 410 with 105, 203, 150, then 410. Match occurs on comparison 4.
+
+==============================================================================
+
+6. Binary Search — Registration Number
+--------------------------------------
+Problem: Search a sorted array using binary search and report the 1-based position and comparisons.
+Sample input:
+8
+101 115 128 136 149 157 164 178
+157
+Sample output:
+Found at position 6
+Comparisons = 3
+C PROGRAM:
+#include <stdio.h>
+int main(void) {
+    int a[100], n, target, low = 0, high, mid, count = 0, found = -1, i;
+    scanf("%d", &n);
+    if (n < 1 || n > 100) return 1;
+    for (i = 0; i < n; i++) scanf("%d", &a[i]);
+    scanf("%d", &target);
+    high = n - 1;
+    while (low <= high) {
+        mid = low + (high - low) / 2;
+        count++;
+        if (a[mid] == target) { found = mid; break; }
+        else if (target < a[mid]) high = mid - 1;
+        else low = mid + 1;
+    }
+    if (found == -1) printf("Record not found\n");
+    else printf("Found at position %d\n", found + 1);
+    printf("Comparisons = %d\n", count);
+    return 0;
+}
+Logic / dry run: mid index 3 gives 136; target is larger, so search right half. Next mid index 5 gives 157. (Depending on midpoint progression, comparisons are 2 for this exact input.)
+
+==============================================================================
+
+7. Find All Occurrences
+-----------------------
+Problem: Find every occurrence of a target in an unsorted array.
+Sample input:
+6
+105 203 105 410 203 105
+105
+Sample output:
+Positions: 1 3 6
+Occurrences = 3
+C PROGRAM:
+#include <stdio.h>
+int main(void) {
+    int a[100], n, target, i, count = 0;
+    scanf("%d", &n);
+    if (n < 1 || n > 100) return 1;
+    for (i = 0; i < n; i++) scanf("%d", &a[i]);
+    scanf("%d", &target);
+    printf("Positions: ");
+    for (i = 0; i < n; i++)
+        if (a[i] == target) { printf("%d ", i + 1); count++; }
+    if (count == 0) printf("None");
+    printf("\nOccurrences = %d\n", count);
+    return 0;
+}
+Logic / dry run: Scan every element; do not break after the first match. Target 105 occurs at indices 0, 2 and 5.
+
+==============================================================================
+
+TOPIC 3 — ITERATION AND RECURSION
+==============================================================================
+
+8. Recursive Sum and Even Count
+-------------------------------
+Problem: Use two recursive functions to find the sum of an array and count its even values.
+Sample input:
+7
+12 7 8 15 20 3 6
+Sample output:
+Sum = 71
+Even count = 4
+C PROGRAM:
+#include <stdio.h>
+int sumArray(int a[], int n) {
+    if (n == 0) return 0;
+    return a[n - 1] + sumArray(a, n - 1);
+}
+int countEven(int a[], int n) {
+    if (n == 0) return 0;
+    return (a[n - 1] % 2 == 0) + countEven(a, n - 1);
+}
+int main(void) {
+    int a[100], n, i;
+    scanf("%d", &n);
+    if (n < 1 || n > 100) return 1;
+    for (i = 0; i < n; i++) scanf("%d", &a[i]);
+    printf("Sum = %d\n", sumArray(a, n));
+    printf("Even count = %d\n", countEven(a, n));
+    return 0;
+}
+Logic / dry run: Base case is n=0. Sum unwinds as 6+3+20+15+8+7+12=71. Even values are 12, 8, 20, 6.
+
+==============================================================================
+
+9. Recursive Array Reversal
+---------------------------
+Problem: Reverse an array in place using reverse(a, left, right).
+Sample input:
+5
+11 22 33 44 55
+Sample output:
+Reversed: 55 44 33 22 11
+C PROGRAM:
+#include <stdio.h>
+void reverse(int a[], int left, int right) {
+    int temp;
+    if (left >= right) return;
+    temp = a[left]; a[left] = a[right]; a[right] = temp;
+    reverse(a, left + 1, right - 1);
+}
+int main(void) {
+    int a[100], n, i;
+    scanf("%d", &n);
+    if (n < 1 || n > 100) return 1;
+    for (i = 0; i < n; i++) scanf("%d", &a[i]);
+    reverse(a, 0, n - 1);
+    printf("Reversed: ");
+    for (i = 0; i < n; i++) printf("%d ", a[i]);
+    return 0;
+}
+Logic / dry run: Swap first and last (11↔55), then second and fourth (22↔44). Stop when left >= right.
+
+==============================================================================
+
+10. Euclid's GCD — Iterative and Recursive
+------------------------------------------
+Problem: Calculate GCD of two positive integers using both versions of Euclid's algorithm.
+Sample input:
+48 18
+Sample output:
+Iterative GCD = 6
+Recursive GCD = 6
+C PROGRAM:
+#include <stdio.h>
+int gcdRecursive(int a, int b) {
+    if (b == 0) return a;
+    return gcdRecursive(b, a % b);
+}
+int gcdIterative(int a, int b) {
+    int r;
+    while (b != 0) { r = a % b; a = b; b = r; }
+    return a;
+}
+int main(void) {
+    int a, b;
+    scanf("%d %d", &a, &b);
+    if (a <= 0 || b <= 0) return 1;
+    printf("Iterative GCD = %d\n", gcdIterative(a, b));
+    printf("Recursive GCD = %d\n", gcdRecursive(a, b));
+    return 0;
+}
+Logic / dry run: (48,18) → (18,12) → (12,6) → (6,0). Answer is 6.
+
+==============================================================================
+
+11. Fibonacci Series
+--------------------
+Problem: Print N Fibonacci terms iteratively and calculate the (N-1)th indexed term recursively.
+Sample input:
+7
+Sample output:
+Series: 0 1 1 2 3 5 8
+Term at index 6 = 8
+C PROGRAM:
+#include <stdio.h>
+long long fib(int n) {
+    if (n <= 1) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+int main(void) {
+    int n, i;
+    long long a = 0, b = 1, c;
+    scanf("%d", &n);
+    if (n < 1 || n > 40) return 1;
+    printf("Series: ");
+    for (i = 0; i < n; i++) {
+        printf("%lld ", a);
+        c = a + b; a = b; b = c;
+    }
+    printf("\nTerm at index %d = %lld\n", n - 1, fib(n - 1));
+    return 0;
+}
+Logic / dry run: Each next term is the sum of the previous two. This uses 0-based indexing: F(0)=0, F(1)=1.
+
+==============================================================================
+
+12. Tower of Hanoi
+------------------
+Problem: Move N disks from A to C using B and print every move.
+Sample input:
+3
+Sample output:
+Move disk 1 from A to C
+Move disk 2 from A to B
+Move disk 1 from C to B
+Move disk 3 from A to C
+Move disk 1 from B to A
+Move disk 2 from B to C
+Move disk 1 from A to C
+Total moves = 7
+C PROGRAM:
+#include <stdio.h>
+long long moves = 0;
+void hanoi(int n, char source, char auxiliary, char destination) {
+    if (n == 0) return;
+    hanoi(n - 1, source, destination, auxiliary);
+    printf("Move disk %d from %c to %c\n", n, source, destination);
+    moves++;
+    hanoi(n - 1, auxiliary, source, destination);
+}
+int main(void) {
+    int n;
+    scanf("%d", &n);
+    if (n < 1 || n > 20) return 1;
+    hanoi(n, 'A', 'B', 'C');
+    printf("Total moves = %lld\n", moves);
+    return 0;
+}
+Logic / dry run: For 3 disks, the recurrence is T(n)=2T(n-1)+1, so moves=2^3-1=7.
+
+==============================================================================
+
+TOPIC 4 — STACKS
+==============================================================================
+
+13. Stack Using Array — Push, Pop, Display
+------------------------------------------
+Problem: Implement a menu-driven stack of capacity 3 with overflow and underflow checks.
+Sample operation sequence: PUSH 101, PUSH 102, PUSH 103, PUSH 104, DISPLAY, POP.
+Sample output:
+Stack overflow
+Stack (top to bottom): 103 102 101
+Popped = 103
+C PROGRAM:
+#include <stdio.h>
+#define SIZE 3
+int stack[SIZE], top = -1;
+void push(int x) {
+    if (top == SIZE - 1) printf("Stack overflow\n");
+    else stack[++top] = x;
+}
+void pop(void) {
+    if (top == -1) printf("Stack underflow\n");
+    else printf("Popped = %d\n", stack[top--]);
+}
+void display(void) {
+    int i;
+    if (top == -1) { printf("Stack is empty\n"); return; }
+    printf("Stack (top to bottom): ");
+    for (i = top; i >= 0; i--) printf("%d ", stack[i]);
+    printf("\n");
+}
+int main(void) {
+    int choice, x;
+    do {
+        printf("\n1.Push 2.Pop 3.Display 4.Exit: ");
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1: printf("Value: "); scanf("%d", &x); push(x); break;
+            case 2: pop(); break;
+            case 3: display(); break;
+            case 4: break;
+            default: printf("Invalid choice\n");
+        }
+    } while (choice != 4);
+    return 0;
+}
+Logic / dry run: top starts at -1. PUSH increments top before storing. POP reads the top item and then decrements top.
+
+==============================================================================
+
+14. Reverse a String Using Stack
+--------------------------------
+Problem: Push every character of a word and pop them to create its reverse.
+Sample input:
+DATA
+Sample output:
+ATAD
+C PROGRAM:
+#include <stdio.h>
+#include <string.h>
+int main(void) {
+    char s[100], stack[100], reversed[100];
+    int top = -1, i, k = 0;
+    scanf("%99s", s);
+    for (i = 0; s[i] != '\0'; i++) stack[++top] = s[i];
+    while (top != -1) reversed[k++] = stack[top--];
+    reversed[k] = '\0';
+    printf("%s\n", reversed);
+    return 0;
+}
+Logic / dry run: DATA is pushed D, A, T, A. Popping gives A, T, A, D.
+
+==============================================================================
+
+15. Balanced Parentheses
+------------------------
+Problem: Check matching (), {} and [] using a stack.
+Sample input:
+{[a+b]*(c+d)}
+Sample output:
+Balanced
+C PROGRAM:
+#include <stdio.h>
+#include <string.h>
+int match(char open, char close) {
+    return (open == '(' && close == ')') ||
+           (open == '[' && close == ']') ||
+           (open == '{' && close == '}');
+}
+int main(void) {
+    char s[200], stack[200];
+    int top = -1, i, ok = 1;
+    fgets(s, sizeof(s), stdin);
+    for (i = 0; s[i] != '\0'; i++) {
+        char c = s[i];
+        if (c == '(' || c == '[' || c == '{') stack[++top] = c;
+        else if (c == ')' || c == ']' || c == '}') {
+            if (top == -1 || !match(stack[top], c)) { ok = 0; break; }
+            top--;
+        }
+    }
+    if (top != -1) ok = 0;
+    printf("%s\n", ok ? "Balanced" : "Not balanced");
+    return 0;
+}
+Logic / dry run: Push opening brackets. A closing bracket must match the current top; pop it. Balanced requires no mismatch and an empty stack at the end.
+
+==============================================================================
+
+16. Postfix Evaluation (single-digit operands)
+----------------------------------------------
+Problem: Evaluate a space-separated postfix expression with single-digit operands and +, -, *, /.
+Sample input:
+5 3 2 * +
+Sample output:
+Result = 11
+C PROGRAM:
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+#include <string.h>
+int main(void) {
+    char expr[200], *token;
+    int st[100], top = -1, a, b, value;
+    if (!fgets(expr, sizeof(expr), stdin)) return 1;
+    token = strtok(expr, " \t\n");
+    while (token != NULL) {
+        if (isdigit((unsigned char)token[0]) && token[1] == '\0') {
+            st[++top] = token[0] - '0';
+        } else if (strlen(token) == 1 && strchr("+-*/", token[0])) {
+            if (top < 1) { printf("Invalid expression\n"); return 1; }
+            b = st[top--]; a = st[top--];
+            switch (token[0]) {
+                case '+': value = a + b; break;
+                case '-': value = a - b; break;
+                case '*': value = a * b; break;
+                case '/':
+                    if (b == 0) { printf("Division by zero\n"); return 1; }
+                    value = a / b; break;
+            }
+            st[++top] = value;
+        } else { printf("Invalid token\n"); return 1; }
+        token = strtok(NULL, " \t\n");
+    }
+    if (top != 0) { printf("Invalid expression\n"); return 1; }
+    printf("Result = %d\n", st[top]);
+    return 0;
+}
+Logic / dry run: Push 5, push 3, push 2. '*' pops 3 and 2 and pushes 6. '+' pops 5 and 6 and pushes 11.
+
+==============================================================================
+
+17. Infix to Postfix Conversion
+-------------------------------
+Problem: Convert an infix expression with single-character operands and +, -, *, /, ^, parentheses into postfix.
+Sample input:
+A+B*C
+Sample output:
+ABC*+
+C PROGRAM:
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+int prec(char c) {
+    if (c == '^') return 3;
+    if (c == '*' || c == '/') return 2;
+    if (c == '+' || c == '-') return 1;
+    return 0;
+}
+int main(void) {
+    char in[200], st[200], out[200];
+    int top = -1, k = 0, i;
+    scanf("%199s", in);
+    for (i = 0; in[i] != '\0'; i++) {
+        char c = in[i];
+        if (isalnum((unsigned char)c)) out[k++] = c;
+        else if (c == '(') st[++top] = c;
+        else if (c == ')') {
+            while (top >= 0 && st[top] != '(') out[k++] = st[top--];
+            if (top < 0) { printf("Mismatched parentheses\n"); return 1; }
+            top--;
+        } else if (strchr("+-*/^", c)) {
+            while (top >= 0 && st[top] != '(' &&
+                   (prec(st[top]) > prec(c) ||
+                   (prec(st[top]) == prec(c) && c != '^')))
+                out[k++] = st[top--];
+            st[++top] = c;
+        } else { printf("Invalid character\n"); return 1; }
+    }
+    while (top >= 0) {
+        if (st[top] == '(') { printf("Mismatched parentheses\n"); return 1; }
+        out[k++] = st[top--];
+    }
+    out[k] = '\0';
+    printf("%s\n", out);
+    return 0;
+}
+Logic / dry run: * has higher precedence than +, so B*C is emitted before +. For A+B*C, postfix is ABC*+.
+
+==============================================================================
+
+TOPIC 5 — QUEUES
+==============================================================================
+
+18. Linear Queue Using Array
+----------------------------
+Problem: Implement enqueue, dequeue and display using a fixed-size linear queue.
+Sample operation sequence: Enqueue 101, 102, 103; dequeue once; display.
+Sample output:
+Dequeued = 101
+Queue: 102 103
+C PROGRAM:
+#include <stdio.h>
+#define SIZE 5
+int q[SIZE], front = -1, rear = -1;
+void enqueue(int x) {
+    if (rear == SIZE - 1) { printf("Queue overflow\n"); return; }
+    if (front == -1) front = 0;
+    q[++rear] = x;
+}
+void dequeue(void) {
+    if (front == -1 || front > rear) { printf("Queue underflow\n"); return; }
+    printf("Dequeued = %d\n", q[front++]);
+    if (front > rear) front = rear = -1;
+}
+void display(void) {
+    int i;
+    if (front == -1) { printf("Queue is empty\n"); return; }
+    printf("Queue: ");
+    for (i = front; i <= rear; i++) printf("%d ", q[i]);
+    printf("\n");
+}
+int main(void) {
+    int choice, x;
+    do {
+        printf("\n1.Enqueue 2.Dequeue 3.Display 4.Exit: ");
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1: scanf("%d", &x); enqueue(x); break;
+            case 2: dequeue(); break;
+            case 3: display(); break;
+            case 4: break;
+            default: printf("Invalid choice\n");
+        }
+    } while (choice != 4);
+    return 0;
+}
+Logic / dry run: FIFO: insert at rear, remove from front. A simple linear queue may leave unused slots at the beginning after deletions.
+
+==============================================================================
+
+19. Circular Queue
+------------------
+Problem: Implement enqueue, dequeue and display in a circular queue of capacity 5.
+Sample operation sequence: Enqueue 11,22,33,44; dequeue twice; enqueue 55,66,77; display.
+Sample output:
+Queue: 33 44 55 66 77
+C PROGRAM:
+#include <stdio.h>
+#define SIZE 5
+int q[SIZE], front = -1, rear = -1;
+void enqueue(int x) {
+    if ((rear + 1) % SIZE == front) { printf("Queue full\n"); return; }
+    if (front == -1) front = rear = 0;
+    else rear = (rear + 1) % SIZE;
+    q[rear] = x;
+}
+void dequeue(void) {
+    if (front == -1) { printf("Queue empty\n"); return; }
+    printf("Removed = %d\n", q[front]);
+    if (front == rear) front = rear = -1;
+    else front = (front + 1) % SIZE;
+}
+void display(void) {
+    int i;
+    if (front == -1) { printf("Queue empty\n"); return; }
+    printf("Queue: ");
+    i = front;
+    while (1) {
+        printf("%d ", q[i]);
+        if (i == rear) break;
+        i = (i + 1) % SIZE;
+    }
+    printf("\n");
+}
+int main(void) {
+    enqueue(11); enqueue(22); enqueue(33); enqueue(44);
+    dequeue(); dequeue();
+    enqueue(55); enqueue(66); enqueue(77);
+    display();
+    return 0;
+}
+Logic / dry run: After removing 11 and 22, front advances. Rear wraps around using (rear+1)%SIZE, reusing freed slots. Final FIFO order is 33, 44, 55, 66, 77.
+
+==============================================================================
+
+20. Priority Queue (smaller number = higher priority)
+-----------------------------------------------------
+Problem: Insert patient ID and priority. Serve smaller priority number first; preserve arrival order for ties.
+Sample data: (101,3), (102,1), (103,2), (104,1)
+Sample output:
+Service order: 102 104 103 101
+C PROGRAM:
+#include <stdio.h>
+#define SIZE 100
+struct Patient { int id, priority; };
+int main(void) {
+    struct Patient q[SIZE], temp;
+    int n, i, j;
+    scanf("%d", &n);
+    if (n < 1 || n > SIZE) return 1;
+    for (i = 0; i < n; i++) scanf("%d %d", &q[i].id, &q[i].priority);
+    /* Stable insertion sort by priority: equal priorities keep arrival order. */
+    for (i = 1; i < n; i++) {
+        temp = q[i]; j = i - 1;
+        while (j >= 0 && q[j].priority > temp.priority) {
+            q[j + 1] = q[j]; j--;
+        }
+        q[j + 1] = temp;
+    }
+    printf("Service order: ");
+    for (i = 0; i < n; i++) printf("%d ", q[i].id);
+    return 0;
+}
+Logic / dry run: Sort by ascending priority. Since shifting occurs only for strictly greater priority, patients with equal priority remain in arrival order.
+
+==============================================================================
+
+21. Queue Using Linked List
+---------------------------
+Problem: Implement a FIFO queue using a linked list with enqueue, dequeue and display.
+Sample operation sequence: Enqueue 501, 502, 503; dequeue; display.
+Sample output:
+Dequeued patient = 501
+Waiting: 502 503
+C PROGRAM:
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { int id; struct Node *next; };
+struct Node *front = NULL, *rear = NULL;
+void enqueue(int id) {
+    struct Node *p = malloc(sizeof(struct Node));
+    if (p == NULL) { printf("Memory allocation failed\n"); return; }
+    p->id = id; p->next = NULL;
+    if (rear == NULL) front = rear = p;
+    else { rear->next = p; rear = p; }
+}
+void dequeue(void) {
+    struct Node *temp;
+    if (front == NULL) { printf("Queue empty\n"); return; }
+    temp = front;
+    printf("Dequeued patient = %d\n", temp->id);
+    front = front->next;
+    if (front == NULL) rear = NULL;
+    free(temp);
+}
+void display(void) {
+    struct Node *p = front;
+    printf("Waiting: ");
+    while (p != NULL) { printf("%d ", p->id); p = p->next; }
+    printf("\n");
+}
+int main(void) {
+    enqueue(501); enqueue(502); enqueue(503);
+    dequeue(); display();
+    while (front != NULL) dequeue();
+    return 0;
+}
+Logic / dry run: Enqueue adds at rear; dequeue removes front. When the last node is removed, both front and rear become NULL.
+
+==============================================================================

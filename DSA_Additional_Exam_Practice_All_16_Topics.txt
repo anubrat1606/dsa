@@ -1,0 +1,800 @@
+NMIMS DSA LAB — ADDITIONAL & ALTERNATIVE EXAM PRACTICE
+B.Tech CSE-DS | Semester III | Possible exam-style variations | C programs
+==============================================================================
+This companion pack adds one program for each of the 16 topics in the supplied topic-wise question bank. These are practice variations derived from the listed syllabus concepts, not claims about official or leaked exam questions. Programs are standalone C examples. Compile one program at a time (for example: gcc file.c -o file). Use the sample input exactly as shown. The existing core solved-program pack should still be studied alongside this companion.
+
+CONTENTS
+01. TOPIC 1 — ARRAYS: SECOND-LARGEST DISTINCT ELEMENT
+02. TOPIC 2 — SEARCHING: FIRST AND LAST OCCURRENCE USING BINARY SEARCH
+03. TOPIC 3 — RECURSION: PALINDROME NUMBER
+04. TOPIC 4 — STACK: DECIMAL TO BINARY
+05. TOPIC 5 — QUEUE: DEQUE USING ARRAY
+06. TOPIC 6 — LINKED LIST: REVERSE A SINGLY LINKED LIST
+07. TOPIC 7 — HASHING: LINEAR PROBING
+08. TOPIC 8 — BINARY TREE: TRAVERSALS AND LEAF COUNT
+09. TOPIC 9 — BST: DELETE A NODE
+10. TOPIC 10 — AVL TREE: INSERTION WITH ROTATIONS
+11. TOPIC 11 — HEAPS: HEAP SORT
+12. TOPIC 12 — HUFFMAN TREE: BUILD CODES
+13. TOPIC 13 — GRAPHS: BFS AND DFS
+14. TOPIC 14 — DIJKSTRA: SHORTEST DISTANCES
+15. TOPIC 15 — MINIMUM SPANNING TREE: KRUSKAL
+16. TOPIC 16 — SORTING: MERGE SORT
+
+==============================================================================
+TOPIC 1 — ARRAYS: SECOND-LARGEST DISTINCT ELEMENT
+------------------------------------------------------------------------------
+Possible variation: Find the second-largest distinct value without sorting.
+
+Sample input:
+6
+45000 62000 55000 62000 38000 50000
+Expected output:
+Second largest = 55000
+
+#include <stdio.h>
+#include <limits.h>
+int main(void) {
+    int n, a[100], largest = INT_MIN, second = INT_MIN;
+    scanf("%d", &n);
+    if (n < 2 || n > 100) return 0;
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+        if (a[i] > largest) {
+            second = largest;
+            largest = a[i];
+        } else if (a[i] < largest && a[i] > second) {
+            second = a[i];
+        }
+    }
+    if (second == INT_MIN) printf("No second distinct value\n");
+    else printf("Second largest = %d\n", second);
+    return 0;
+}
+
+Dry run: 45000 makes the largest; 62000 becomes largest and 45000 second; 55000 updates second; duplicate 62000 is ignored; final answer is 55000.
+
+==============================================================================
+
+TOPIC 2 — SEARCHING: FIRST AND LAST OCCURRENCE USING BINARY SEARCH
+------------------------------------------------------------------------------
+Possible variation: In a sorted array, find the first and last position of a repeated key.
+
+Sample input:
+8
+10 20 20 20 30 40 40 50
+20
+Expected output:
+First position = 2
+Last position = 4
+Occurrences = 3
+
+#include <stdio.h>
+int firstPos(int a[], int n, int x) {
+    int l = 0, r = n - 1, ans = -1;
+    while (l <= r) {
+        int m = l + (r - l) / 2;
+        if (a[m] == x) { ans = m; r = m - 1; }
+        else if (a[m] < x) l = m + 1;
+        else r = m - 1;
+    }
+    return ans;
+}
+int lastPos(int a[], int n, int x) {
+    int l = 0, r = n - 1, ans = -1;
+    while (l <= r) {
+        int m = l + (r - l) / 2;
+        if (a[m] == x) { ans = m; l = m + 1; }
+        else if (a[m] < x) l = m + 1;
+        else r = m - 1;
+    }
+    return ans;
+}
+int main(void) {
+    int n, a[100], x;
+    scanf("%d", &n);
+    if (n < 1 || n > 100) return 0;
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    scanf("%d", &x);
+    int f = firstPos(a, n, x), z = lastPos(a, n, x);
+    if (f == -1) puts("Not found");
+    else {
+        printf("First position = %d\n", f + 1);
+        printf("Last position = %d\n", z + 1);
+        printf("Occurrences = %d\n", z - f + 1);
+    }
+    return 0;
+}
+
+Dry run: the first search keeps moving left after a match; the second keeps moving right. Positions 2 through 4 contain the key.
+
+==============================================================================
+
+TOPIC 3 — RECURSION: PALINDROME NUMBER
+------------------------------------------------------------------------------
+Possible variation: Reverse a number recursively and compare it with the original.
+
+Sample input: 1221
+Expected output: Palindrome
+
+#include <stdio.h>
+int reverseNumber(int n, int rev) {
+    if (n == 0) return rev;
+    return reverseNumber(n / 10, rev * 10 + n % 10);
+}
+int main(void) {
+    int n;
+    scanf("%d", &n);
+    if (n < 0) { puts("Not palindrome"); return 0; }
+    if (reverseNumber(n, 0) == n) puts("Palindrome");
+    else puts("Not palindrome");
+    return 0;
+}
+
+Dry run: digits are accumulated in reverse order: 1, 12, 122, 1221. The reversed value equals the original.
+
+==============================================================================
+
+TOPIC 4 — STACK: DECIMAL TO BINARY
+------------------------------------------------------------------------------
+Possible variation: Use an array stack to convert a decimal integer to binary.
+
+Sample input: 13
+Expected output: Binary = 1101
+
+#include <stdio.h>
+#define SIZE 100
+int main(void) {
+    int n, stack[SIZE], top = -1;
+    scanf("%d", &n);
+    if (n < 0) { puts("Enter a non-negative number"); return 0; }
+    if (n == 0) { puts("Binary = 0"); return 0; }
+    while (n > 0) {
+        stack[++top] = n % 2;
+        n /= 2;
+    }
+    printf("Binary = ");
+    while (top >= 0) printf("%d", stack[top--]);
+    printf("\n");
+    return 0;
+}
+
+Dry run: repeated remainders for 13 are 1, 0, 1, 1. Stack popping reverses them to 1101.
+
+==============================================================================
+
+TOPIC 5 — QUEUE: DEQUE USING ARRAY
+------------------------------------------------------------------------------
+Possible variation: Implement insertion and deletion at both ends of a circular deque.
+
+Sample operations: insertRear(10), insertRear(20), insertFront(5), deleteRear(), display()
+Expected output:
+Deleted: 20
+Deque: 5 10
+
+#include <stdio.h>
+#define SIZE 5
+int q[SIZE], front = -1, rear = -1;
+int empty(void) { return front == -1; }
+int full(void) { return (front == 0 && rear == SIZE-1) || (front == rear+1); }
+void insertFront(int x) {
+    if (full()) { puts("Full"); return; }
+    if (empty()) front = rear = 0;
+    else if (front == 0) front = SIZE-1;
+    else front--;
+    q[front] = x;
+}
+void insertRear(int x) {
+    if (full()) { puts("Full"); return; }
+    if (empty()) front = rear = 0;
+    else rear = (rear+1) % SIZE;
+    q[rear] = x;
+}
+void deleteFront(void) {
+    if (empty()) { puts("Empty"); return; }
+    printf("Deleted: %d\n", q[front]);
+    if (front == rear) front = rear = -1;
+    else front = (front+1) % SIZE;
+}
+void deleteRear(void) {
+    if (empty()) { puts("Empty"); return; }
+    printf("Deleted: %d\n", q[rear]);
+    if (front == rear) front = rear = -1;
+    else if (rear == 0) rear = SIZE-1;
+    else rear--;
+}
+void display(void) {
+    if (empty()) { puts("Empty"); return; }
+    printf("Deque: ");
+    int i = front;
+    while (1) {
+        printf("%d ", q[i]);
+        if (i == rear) break;
+        i = (i+1) % SIZE;
+    }
+    puts("");
+}
+int main(void) {
+    insertRear(10); insertRear(20); insertFront(5);
+    deleteRear(); display();
+    return 0;
+}
+
+Dry run: after the three insertions the deque is 5, 10, 20. Removing the rear removes 20.
+
+==============================================================================
+
+TOPIC 6 — LINKED LIST: REVERSE A SINGLY LINKED LIST
+------------------------------------------------------------------------------
+Possible variation: Reverse the links of a singly linked list in place.
+
+Sample input: 4 then 10 20 30 40
+Expected output: 40 30 20 10
+
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { int data; struct Node *next; };
+void display(struct Node *p) {
+    while (p) { printf("%d ", p->data); p = p->next; }
+    puts("");
+}
+struct Node *reverse(struct Node *head) {
+    struct Node *prev = NULL, *cur = head, *next;
+    while (cur) {
+        next = cur->next;
+        cur->next = prev;
+        prev = cur;
+        cur = next;
+    }
+    return prev;
+}
+int main(void) {
+    int n, x;
+    struct Node *head = NULL, *tail = NULL;
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &x);
+        struct Node *node = malloc(sizeof(struct Node));
+        if (!node) return 1;
+        node->data = x; node->next = NULL;
+        if (!head) head = tail = node;
+        else { tail->next = node; tail = node; }
+    }
+    head = reverse(head);
+    display(head);
+    while (head) { struct Node *t = head; head = head->next; free(t); }
+    return 0;
+}
+
+Dry run: links are redirected one at a time. The original head becomes the tail; the original tail becomes the new head.
+
+==============================================================================
+
+TOPIC 7 — HASHING: LINEAR PROBING
+------------------------------------------------------------------------------
+Possible variation: Insert keys into a hash table using linear probing. Table size = 10; hash = key % 10.
+
+Sample input:
+5
+23 43 13 27 37
+Expected output (index:value):
+3:23 4:43 5:13 7:27 8:37
+
+#include <stdio.h>
+#define SIZE 10
+int main(void) {
+    int table[SIZE], n, key;
+    for (int i = 0; i < SIZE; i++) table[i] = -1;
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &key);
+        int index = key % SIZE, start = index;
+        while (table[index] != -1) {
+            index = (index + 1) % SIZE;
+            if (index == start) { puts("Hash table full"); return 0; }
+        }
+        table[index] = key;
+    }
+    for (int i = 0; i < SIZE; i++)
+        if (table[i] != -1) printf("%d:%d ", i, table[i]);
+    puts("");
+    return 0;
+}
+
+Dry run: 23 hashes to 3; 43 collides at 3 and goes to 4; 13 collides at 3 and 4 and goes to 5. The remaining keys occupy 7 and 8.
+
+==============================================================================
+
+TOPIC 8 — BINARY TREE: TRAVERSALS AND LEAF COUNT
+------------------------------------------------------------------------------
+Possible variation: Build a small binary tree and print preorder, inorder, postorder, and leaf count.
+
+Expected output for the tree shown by the construction:
+Preorder: 1 2 4 5 3
+Inorder: 4 2 5 1 3
+Postorder: 4 5 2 3 1
+Leaf nodes = 3
+
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { int data; struct Node *left, *right; };
+struct Node *newNode(int x) {
+    struct Node *p = malloc(sizeof(struct Node));
+    if (!p) exit(1);
+    p->data = x; p->left = p->right = NULL;
+    return p;
+}
+void preorder(struct Node *r) {
+    if (!r) return;
+    printf("%d ", r->data); preorder(r->left); preorder(r->right);
+}
+void inorder(struct Node *r) {
+    if (!r) return;
+    inorder(r->left); printf("%d ", r->data); inorder(r->right);
+}
+void postorder(struct Node *r) {
+    if (!r) return;
+    postorder(r->left); postorder(r->right); printf("%d ", r->data);
+}
+int leaves(struct Node *r) {
+    if (!r) return 0;
+    if (!r->left && !r->right) return 1;
+    return leaves(r->left) + leaves(r->right);
+}
+void freeTree(struct Node *r) {
+    if (!r) return;
+    freeTree(r->left); freeTree(r->right); free(r);
+}
+int main(void) {
+    struct Node *root = newNode(1);
+    root->left = newNode(2); root->right = newNode(3);
+    root->left->left = newNode(4); root->left->right = newNode(5);
+    printf("Preorder: "); preorder(root); puts("");
+    printf("Inorder: "); inorder(root); puts("");
+    printf("Postorder: "); postorder(root); puts("");
+    printf("Leaf nodes = %d\n", leaves(root));
+    freeTree(root);
+    return 0;
+}
+
+Dry run: preorder visits root-left-right; inorder visits left-root-right; postorder visits left-right-root. Leaves are 4, 5 and 3.
+
+==============================================================================
+
+TOPIC 9 — BST: DELETE A NODE
+------------------------------------------------------------------------------
+Possible variation: Delete a key from a BST, including the two-child case.
+
+Sample tree keys: 50 30 70 20 40 60 80; delete 50
+Expected inorder after deletion: 20 30 40 60 70 80
+
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { int key; struct Node *left, *right; };
+struct Node *insert(struct Node *r, int x) {
+    if (!r) {
+        r = malloc(sizeof(*r));
+        if (!r) exit(1);
+        r->key = x; r->left = r->right = NULL;
+    } else if (x < r->key) r->left = insert(r->left, x);
+    else if (x > r->key) r->right = insert(r->right, x);
+    return r;
+}
+struct Node *minNode(struct Node *r) {
+    while (r && r->left) r = r->left;
+    return r;
+}
+struct Node *deleteKey(struct Node *r, int x) {
+    if (!r) return NULL;
+    if (x < r->key) r->left = deleteKey(r->left, x);
+    else if (x > r->key) r->right = deleteKey(r->right, x);
+    else {
+        if (!r->left) {
+            struct Node *t = r->right; free(r); return t;
+        }
+        if (!r->right) {
+            struct Node *t = r->left; free(r); return t;
+        }
+        struct Node *s = minNode(r->right);
+        r->key = s->key;
+        r->right = deleteKey(r->right, s->key);
+    }
+    return r;
+}
+void inorder(struct Node *r) {
+    if (!r) return;
+    inorder(r->left); printf("%d ", r->key); inorder(r->right);
+}
+void freeTree(struct Node *r) {
+    if (!r) return;
+    freeTree(r->left); freeTree(r->right); free(r);
+}
+int main(void) {
+    int a[] = {50,30,70,20,40,60,80};
+    struct Node *root = NULL;
+    for (int i = 0; i < 7; i++) root = insert(root, a[i]);
+    root = deleteKey(root, 50);
+    inorder(root); puts("");
+    freeTree(root);
+    return 0;
+}
+
+Dry run: 50 has two children. Replace it with its inorder successor, 60, then delete the original 60 from the right subtree.
+
+==============================================================================
+
+TOPIC 10 — AVL TREE: INSERTION WITH ROTATIONS
+------------------------------------------------------------------------------
+Possible variation: Insert keys into an AVL tree and rebalance it.
+
+Sample keys: 30 20 10
+Expected preorder: 20 10 30
+
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { int key, height; struct Node *left, *right; };
+int max(int a, int b) { return a > b ? a : b; }
+int h(struct Node *n) { return n ? n->height : 0; }
+struct Node *node(int k) {
+    struct Node *n = malloc(sizeof(*n));
+    if (!n) exit(1);
+    n->key = k; n->height = 1; n->left = n->right = NULL;
+    return n;
+}
+struct Node *rightRotate(struct Node *y) {
+    struct Node *x = y->left, *t = x->right;
+    x->right = y; y->left = t;
+    y->height = 1 + max(h(y->left), h(y->right));
+    x->height = 1 + max(h(x->left), h(x->right));
+    return x;
+}
+struct Node *leftRotate(struct Node *x) {
+    struct Node *y = x->right, *t = y->left;
+    y->left = x; x->right = t;
+    x->height = 1 + max(h(x->left), h(x->right));
+    y->height = 1 + max(h(y->left), h(y->right));
+    return y;
+}
+int balance(struct Node *n) { return n ? h(n->left)-h(n->right) : 0; }
+struct Node *insert(struct Node *r, int k) {
+    if (!r) return node(k);
+    if (k < r->key) r->left = insert(r->left, k);
+    else if (k > r->key) r->right = insert(r->right, k);
+    else return r;
+    r->height = 1 + max(h(r->left), h(r->right));
+    int b = balance(r);
+    if (b > 1 && k < r->left->key) return rightRotate(r);
+    if (b < -1 && k > r->right->key) return leftRotate(r);
+    if (b > 1 && k > r->left->key) {
+        r->left = leftRotate(r->left); return rightRotate(r);
+    }
+    if (b < -1 && k < r->right->key) {
+        r->right = rightRotate(r->right); return leftRotate(r);
+    }
+    return r;
+}
+void preorder(struct Node *r) {
+    if (!r) return;
+    printf("%d ", r->key); preorder(r->left); preorder(r->right);
+}
+void freeTree(struct Node *r) {
+    if (!r) return;
+    freeTree(r->left); freeTree(r->right); free(r);
+}
+int main(void) {
+    int a[] = {30,20,10};
+    struct Node *root = NULL;
+    for (int i = 0; i < 3; i++) root = insert(root, a[i]);
+    preorder(root); puts("");
+    freeTree(root);
+    return 0;
+}
+
+Dry run: inserting 30, 20, 10 creates an LL imbalance at 30. A right rotation makes 20 the root.
+
+==============================================================================
+
+TOPIC 11 — HEAPS: HEAP SORT
+------------------------------------------------------------------------------
+Possible variation: Sort employee salaries in ascending order using a max heap.
+
+Sample input: 6 then 45 12 36 8 29 17
+Expected output: 8 12 17 29 36 45
+
+#include <stdio.h>
+void heapify(int a[], int n, int i) {
+    int largest = i, l = 2*i+1, r = 2*i+2;
+    if (l < n && a[l] > a[largest]) largest = l;
+    if (r < n && a[r] > a[largest]) largest = r;
+    if (largest != i) {
+        int t = a[i]; a[i] = a[largest]; a[largest] = t;
+        heapify(a, n, largest);
+    }
+}
+int main(void) {
+    int n, a[100];
+    scanf("%d", &n);
+    if (n < 1 || n > 100) return 0;
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    for (int i = n/2 - 1; i >= 0; i--) heapify(a, n, i);
+    for (int i = n-1; i > 0; i--) {
+        int t = a[0]; a[0] = a[i]; a[i] = t;
+        heapify(a, i, 0);
+    }
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
+    puts("");
+    return 0;
+}
+
+Dry run: build a max heap, repeatedly swap the maximum at index 0 with the last active element, then heapify the reduced heap.
+
+==============================================================================
+
+TOPIC 12 — HUFFMAN TREE: BUILD CODES
+------------------------------------------------------------------------------
+Possible variation: Build a Huffman tree from character frequencies and print each code. This compact implementation uses a min-priority selection over a node array.
+
+Sample input:
+4
+A 5
+B 9
+C 12
+D 13
+Output: Valid prefix-free codes are printed; exact 0/1 assignments depend on tie-breaking.
+
+#include <stdio.h>
+#include <stdlib.h>
+#define N 100
+typedef struct Node {
+    char ch;
+    int freq;
+    int left, right;
+    int used;
+} Node;
+void printCodes(Node t[], int idx, char code[], int depth) {
+    if (t[idx].left == -1 && t[idx].right == -1) {
+        code[depth] = '\0';
+        printf("%c: %s\n", t[idx].ch, depth ? code : "0");
+        return;
+    }
+    if (t[idx].left != -1) {
+        code[depth] = '0';
+        printCodes(t, t[idx].left, code, depth+1);
+    }
+    if (t[idx].right != -1) {
+        code[depth] = '1';
+        printCodes(t, t[idx].right, code, depth+1);
+    }
+}
+int smallest(Node t[], int count) {
+    int best = -1;
+    for (int i = 0; i < count; i++)
+        if (!t[i].used && (best == -1 || t[i].freq < t[best].freq))
+            best = i;
+    return best;
+}
+int main(void) {
+    Node t[2*N];
+    int n, count = 0;
+    char code[N];
+    scanf("%d", &n);
+    if (n < 1 || n > N) return 0;
+    for (int i = 0; i < n; i++) {
+        scanf(" %c %d", &t[count].ch, &t[count].freq);
+        t[count].left = t[count].right = -1;
+        t[count].used = 0; count++;
+    }
+    while (1) {
+        int active = 0;
+        for (int i = 0; i < count; i++) if (!t[i].used) active++;
+        if (active == 1) break;
+        int a = smallest(t, count); t[a].used = 1;
+        int b = smallest(t, count); t[b].used = 1;
+        t[count].ch = '#';
+        t[count].freq = t[a].freq + t[b].freq;
+        t[count].left = a; t[count].right = b; t[count].used = 0;
+        count++;
+    }
+    int root = smallest(t, count);
+    printCodes(t, root, code, 0);
+    return 0;
+}
+
+Dry run: repeatedly combine the two least frequencies. The new node's frequency is their sum. Left edges add 0; right edges add 1.
+
+==============================================================================
+
+TOPIC 13 — GRAPHS: BFS AND DFS
+------------------------------------------------------------------------------
+Possible variation: Represent an undirected graph with an adjacency matrix and perform BFS and DFS. Vertices are numbered 0 to V-1.
+
+Sample input:
+5 5
+0 1
+0 2
+1 3
+1 4
+2 4
+Expected BFS from 0: 0 1 2 3 4
+
+#include <stdio.h>
+#define MAX 20
+int g[MAX][MAX], visited[MAX], q[MAX], v;
+void bfs(int start) {
+    int front = 0, rear = 0;
+    for (int i = 0; i < v; i++) visited[i] = 0;
+    q[rear++] = start; visited[start] = 1;
+    while (front < rear) {
+        int x = q[front++];
+        printf("%d ", x);
+        for (int i = 0; i < v; i++)
+            if (g[x][i] && !visited[i]) {
+                visited[i] = 1; q[rear++] = i;
+            }
+    }
+    puts("");
+}
+void dfs(int x) {
+    visited[x] = 1; printf("%d ", x);
+    for (int i = 0; i < v; i++)
+        if (g[x][i] && !visited[i]) dfs(i);
+}
+int main(void) {
+    int e, a, b;
+    scanf("%d%d", &v, &e);
+    if (v < 1 || v > MAX || e < 0) return 0;
+    for (int i = 0; i < e; i++) {
+        scanf("%d%d", &a, &b);
+        if (a < 0 || a >= v || b < 0 || b >= v) return 0;
+        g[a][b] = g[b][a] = 1;
+    }
+    printf("BFS: "); bfs(0);
+    for (int i = 0; i < v; i++) visited[i] = 0;
+    printf("DFS: "); dfs(0); puts("");
+    return 0;
+}
+
+Dry run: BFS uses a queue and visits neighbours breadth-first. DFS uses recursion and explores one branch before backtracking.
+
+==============================================================================
+
+TOPIC 14 — DIJKSTRA: SHORTEST DISTANCES
+------------------------------------------------------------------------------
+Possible variation: Find shortest distances from source vertex 0 in a non-negative weighted graph. Enter 0 for no edge.
+
+Sample input:
+5
+0 4 2 0 0
+4 0 1 5 0
+2 1 0 8 10
+0 5 8 0 2
+0 0 10 2 0
+Expected distances from 0: 0 3 2 8 10
+
+#include <stdio.h>
+#define V 5
+#define INF 1000000000
+int main(void) {
+    int g[V][V], d[V], used[V] = {0};
+    for (int i = 0; i < V; i++)
+        for (int j = 0; j < V; j++) scanf("%d", &g[i][j]);
+    for (int i = 0; i < V; i++) d[i] = INF;
+    d[0] = 0;
+    for (int k = 0; k < V; k++) {
+        int u = -1;
+        for (int i = 0; i < V; i++)
+            if (!used[i] && (u == -1 || d[i] < d[u])) u = i;
+        if (u == -1 || d[u] == INF) break;
+        used[u] = 1;
+        for (int j = 0; j < V; j++)
+            if (g[u][j] > 0 && !used[j] && d[u] + g[u][j] < d[j])
+                d[j] = d[u] + g[u][j];
+    }
+    for (int i = 0; i < V; i++)
+        if (d[i] == INF) printf("%d: unreachable\n", i);
+        else printf("%d: %d\n", i, d[i]);
+    return 0;
+}
+
+Dry run: from 0, distance to 2 is 2; through 2, distance to 1 improves to 3; through 1, distance to 3 is 8; through 3, distance to 4 is 10. Dijkstra requires non-negative edge weights.
+
+==============================================================================
+
+TOPIC 15 — MINIMUM SPANNING TREE: KRUSKAL
+------------------------------------------------------------------------------
+Possible variation: Find a minimum spanning tree using sorted edges and Disjoint Set Union.
+
+Sample input:
+5 7
+0 1 4
+0 2 3
+1 2 1
+1 3 2
+2 3 4
+2 4 5
+3 4 2
+Expected MST total weight = 8
+
+#include <stdio.h>
+#define MAXV 50
+#define MAXE 200
+typedef struct { int u, v, w; } Edge;
+int parent[MAXV], rankSet[MAXV];
+int find(int x) {
+    if (parent[x] != x) parent[x] = find(parent[x]);
+    return parent[x];
+}
+int unite(int a, int b) {
+    a = find(a); b = find(b);
+    if (a == b) return 0;
+    if (rankSet[a] < rankSet[b]) parent[a] = b;
+    else if (rankSet[a] > rankSet[b]) parent[b] = a;
+    else { parent[b] = a; rankSet[a]++; }
+    return 1;
+}
+int main(void) {
+    int v, e, total = 0, chosen = 0;
+    Edge a[MAXE];
+    scanf("%d%d", &v, &e);
+    if (v < 1 || v > MAXV || e < 0 || e > MAXE) return 0;
+    for (int i = 0; i < v; i++) parent[i] = i, rankSet[i] = 0;
+    for (int i = 0; i < e; i++) scanf("%d%d%d", &a[i].u, &a[i].v, &a[i].w);
+    for (int i = 0; i < e; i++)
+        for (int j = i+1; j < e; j++)
+            if (a[j].w < a[i].w) {
+                Edge t = a[i]; a[i] = a[j]; a[j] = t;
+            }
+    for (int i = 0; i < e && chosen < v-1; i++)
+        if (unite(a[i].u, a[i].v)) {
+            printf("%d - %d : %d\n", a[i].u, a[i].v, a[i].w);
+            total += a[i].w; chosen++;
+        }
+    if (chosen != v-1) puts("Graph is disconnected; no spanning tree");
+    else printf("MST total weight = %d\n", total);
+    return 0;
+}
+
+Dry run: process edges in ascending weight order. Add an edge only when its endpoints belong to different sets. Stop after V-1 accepted edges.
+
+==============================================================================
+
+TOPIC 16 — SORTING: MERGE SORT
+------------------------------------------------------------------------------
+Possible variation: Sort a product-price array using Merge Sort.
+
+Sample input: 7 then 38 27 43 3 9 82 10
+Expected output: 3 9 10 27 38 43 82
+
+#include <stdio.h>
+void merge(int a[], int l, int m, int r) {
+    int n1 = m-l+1, n2 = r-m;
+    int L[100], R[100];
+    for (int i = 0; i < n1; i++) L[i] = a[l+i];
+    for (int j = 0; j < n2; j++) R[j] = a[m+1+j];
+    int i = 0, j = 0, k = l;
+    while (i < n1 && j < n2)
+        a[k++] = (L[i] <= R[j]) ? L[i++] : R[j++];
+    while (i < n1) a[k++] = L[i++];
+    while (j < n2) a[k++] = R[j++];
+}
+void mergeSort(int a[], int l, int r) {
+    if (l >= r) return;
+    int m = l + (r-l)/2;
+    mergeSort(a, l, m);
+    mergeSort(a, m+1, r);
+    merge(a, l, m, r);
+}
+int main(void) {
+    int n, a[100];
+    scanf("%d", &n);
+    if (n < 1 || n > 100) return 0;
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    mergeSort(a, 0, n-1);
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
+    puts("");
+    return 0;
+}
+
+Dry run: divide the array into halves until single elements remain; merge sorted halves by repeatedly selecting the smaller front element.
+
+==============================================================================
