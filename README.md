@@ -1,17 +1,18 @@
-# DSA Lab Question Bank
+# Python Lab Programs
 
-Solved C programs for the Data Structures & Algorithms Lab (B.Tech CSE-DS, Semester III, 2026–27).
+Python programs for practical exam revision.
 
 ## Files
 
-| File | Description |
-|------|-------------|
-| `DSA_Lab_Solved_C_Programs_Core_Topics.pdf` / `.txt` | 21 solved programs for the core topics: Arrays, Searching, Recursion, Stacks, Queues. Each has the problem, sample input/output, full C code and a short dry run. |
-| `DSA_Lab_Solved_C_Programs_Topics_6_to_13_Linked_Lists_to_Graphs.pdf` / `.txt` | 12 solved programs for Topics 6–13: linked lists, polynomial addition, hashing, binary trees, BST, AVL rotations, heap sort, Huffman coding, graphs (BFS/DFS). |
-| `DSA_Additional_Exam_Practice_All_16_Topics.pdf` / `.txt` | One extra exam-style practice program for each of the 16 topics, from arrays through merge sort. |
-
-## Topics covered
-
-Arrays · Linear & Binary Search · Recursion · Stacks · Queues (linear, circular, priority, deque) · Linked Lists · Hashing · Binary Trees · BST · AVL Trees · Heaps · Huffman Trees · Graphs (BFS/DFS) · Dijkstra · Kruskal MST · Merge Sort
-
-Compile one program at a time, for example: `gcc program.c -o program`
+| File | Topics |
+|------|--------|
+| `Expt-1.pdf` | Basic Python programming |
+| `Expt-2.pdf` | Conditionals, functions and strings |
+| `Expt-3.pdf` | Loops, patterns and strings |
+| `Expt-4.pdf` | Lists, sets and dictionaries |
+| `Expt-6.pdf` | Functions, recursion, map, filter and lambda |
+| `Expt-7.pdf` | File handling |
+| `Expt-8.pdf` | NumPy and random numbers |
+| `Expt-9.pdf` | Pandas |
+| `Expt-10.pdf` | Data preprocessing |
+| `Python_Lab_Practice_89_Programs.pdf` | 89 practice programs with an index |
