@@ -6,7 +6,7 @@ Python programs for practical exam revision.
 
 | File | Topics |
 |------|--------|
-| `Python_Study_Guide.pdf` | **Start here.** Past paper questions solved topic by topic, with the experiments and practice programs and a clickable index |
+| `Python_Master_Guide.pdf` | **Start here.** Click a topic to see all its questions (past papers, experiments, practice), each linked to its solution |
 | `Expt-1.pdf` | Basic Python programming |
 | `Expt-2.pdf` | Conditionals, functions and strings |
 | `Expt-3.pdf` | Loops, patterns and strings |
